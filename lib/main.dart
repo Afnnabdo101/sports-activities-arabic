@@ -97,6 +97,25 @@ class ActivityModel {
   });
 }
 
+String activityGlyph(String id) {
+  switch (id) {
+    case 'horseback':
+      return '🐎';
+    case 'cycling':
+      return '🚴';
+    case 'swimming':
+      return '🏊';
+    case 'climbing':
+      return '🧗';
+    case 'archery':
+      return '🔫';
+    case 'paragliding':
+      return '🪂';
+    default:
+      return '★';
+  }
+}
+
 /// ============================================================================
 /// 2. بيانات الأنشطة الستة (ركوب الخيل، الدراجات، السباحة، التسلق، الرماية، الطيران)
 /// ============================================================================
@@ -637,7 +656,11 @@ class _MainAppShellState extends State<MainAppShell> {
                 itemBuilder: (context, index) {
                   final act = kActivitiesData[index];
                   final isSelected = index == _selectedActivityIndex;
-                  return GestureDetector(
+                  return AnimatedScale(
+                    scale: isSelected ? 1.03 : 1.0,
+                    duration: const Duration(milliseconds: 320),
+                    curve: Curves.easeOutCubic,
+                    child: GestureDetector(
                     onTap: () {
                       setState(() {
                         _selectedActivityIndex = index;
@@ -664,10 +687,17 @@ class _MainAppShellState extends State<MainAppShell> {
                             ),
                           ),
                           const SizedBox(width: 6),
-                          Icon(
-                            act.icon,
-                            size: 16,
-                            color: isSelected ? Colors.white : act.theme.primary,
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 260),
+                            transitionBuilder: (child, animation) => ScaleTransition(
+                              scale: animation,
+                              child: child,
+                            ),
+                            child: Text(
+                              activityGlyph(act.id),
+                              key: ValueKey('${act.id}-$isSelected'),
+                              style: const TextStyle(fontSize: 18),
+                            ),
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -681,6 +711,7 @@ class _MainAppShellState extends State<MainAppShell> {
                         ],
                       ),
                     ),
+                    ),
                   );
                 },
               ),
@@ -689,8 +720,13 @@ class _MainAppShellState extends State<MainAppShell> {
         ),
 
         // محتوى الشاشة النشطة (شاشة التفاصيل أو شاشة المجموعات)
-        body: _currentTabIndex == 0
+        body: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 420),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          child: _currentTabIndex == 0
             ? ActivityDetailsScreen(
+                key: ValueKey('details-${_currentActivity.id}'),
                 activity: _currentActivity,
                 isFavorite: _isFavorite,
                 onToggleFavorite: () {
@@ -701,11 +737,13 @@ class _MainAppShellState extends State<MainAppShell> {
                 onBookNow: _openBookingBottomSheet,
               )
             : ActivityGroupsScreen(
+                key: ValueKey('groups-${_currentActivity.id}'),
                 activity: _currentActivity,
                 joinedGroupIds: _joinedGroupIds,
                 onToggleJoin: _toggleJoinGroup,
                 onCreateGroupTap: () => _showSnackBarMessage('تم فتح نموذج إنشاء مجموعة جديدة'),
               ),
+        ),
 
         // شريط التنقل السفلي الموحد
         bottomNavigationBar: Container(
@@ -768,14 +806,14 @@ class _MainAppShellState extends State<MainAppShell> {
 class AnimatedActivityBanner extends StatefulWidget {
   final ActivityThemePalette theme;
   final String activityName;
-  final IconData icon;
+  final String glyph;
   final VoidCallback onTap;
 
   const AnimatedActivityBanner({
     super.key,
     required this.theme,
     required this.activityName,
-    required this.icon,
+    required this.glyph,
     required this.onTap,
   });
 
@@ -860,7 +898,7 @@ class _AnimatedActivityBannerState extends State<AnimatedActivityBanner>
                   Positioned(
                     right: 22,
                     top: 18,
-                    child: Icon(widget.icon, color: Colors.white.withOpacity(0.9), size: 28),
+                    child: Text(widget.glyph, style: const TextStyle(fontSize: 28)),
                   ),
                   Positioned(
                     right: 22,
@@ -932,7 +970,7 @@ class ActivityDetailsScreen extends StatelessWidget {
               child: AnimatedActivityBanner(
                 theme: theme,
                 activityName: activity.name,
-                icon: activity.icon,
+                glyph: activityGlyph(activity.id),
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
