@@ -11,6 +11,19 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white" alt="Flutter" />
+  <img src="https://img.shields.io/badge/RTL-Arabic-0BB7A5?logo=googletranslate&logoColor=white" alt="Arabic RTL" />
+  <img src="https://img.shields.io/badge/Animated-SVG-FFB15A?logo=svg&logoColor=071B33" alt="Animated SVG" />
+  <img src="https://img.shields.io/badge/Status-Prototype-FF6B4D" alt="Prototype" />
+</p>
+
+<p align="center">
+  <a href="preview/index.html"><img src="https://img.shields.io/badge/▶%20شاهد%20المعاينة-0B7F78?style=for-the-badge&logoColor=white" alt="شاهد المعاينة" /></a>
+  <a href="#flutter-widgets-داخل-التطبيق"><img src="https://img.shields.io/badge/▣%20استكشف%20Widgets-123D5A?style=for-the-badge&logoColor=white" alt="استكشف Widgets" /></a>
+  <a href="assets/activity_motion.svg"><img src="https://img.shields.io/badge/✦%20افتح%20SVG-FFC15C?style=for-the-badge&logoColor=071B33" alt="افتح SVG" /></a>
+</p>
+
+<p align="center">
   <a href="preview/index.html">معاينة التصميم التفاعلية</a>
   ·
   <a href="assets/activity_motion.svg">فتح SVG</a>
@@ -140,6 +153,26 @@ showModalBottomSheet(
 ```
 
 </details>
+
+## مؤشرات الحالة
+
+| المؤشر | الحالة | التفاصيل |
+| --- | --- | --- |
+| **واجهة Flutter** | 🟢 جاهز | شاشة التفاصيل، المجموعات، التنقل والحجز موجودة |
+| **الهوية العربية RTL** | 🟢 جاهز | النصوص واتجاه الواجهة باللغة العربية |
+| **الحركة والتفاعل** | 🟢 جاهز | `AnimationController` و`AnimatedSwitcher` و`AnimatedScale` |
+| **SVG داخل README** | 🟢 جاهز | فواصل حيوية مع رموز الأنشطة ومسارات ضوئية |
+| **الربط الخلفي والدفع** | 🟡 قيد التطوير | الواجهات جاهزة للربط بخدمة حقيقية |
+
+### أزرار الوصول السريع
+
+| الإجراء | الرابط |
+| --- | --- |
+| مشاهدة التصميم المتحرك | [فتح المعاينة](preview/index.html) |
+| استعراض SVG الرئيسي | [فتح activity_motion.svg](assets/activity_motion.svg) |
+| مشاهدة فواصل README | [فتح مجلد الفواصل](assets/dividers/) |
+| قراءة مكوّنات Flutter | [الانتقال إلى Widgets](#flutter-widgets-داخل-التطبيق) |
+| تشغيل المشروع | `flutter pub get` ثم `flutter run` |
 
 ## خريطة التفاعل
 
