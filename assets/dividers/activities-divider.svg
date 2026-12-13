@@ -1,22 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" role="img" aria-labelledby="title desc">
-  <title id="title">أنشطة رياضية متحركة</title><desc id="desc">فاصل متحرك يضم رموز الفروسية والدراجات والسباحة والتسلق والرماية والطيران الشراعي.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+  <title id="title">فاصل تفاعلي متحرك لأنشطة المغامرة</title>
+  <desc id="desc">تدرج لوني متحرك، مسار ضوئي، وأيقونات رياضية واستكشافية نابضة.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06152B"/><stop offset=".48" stop-color="#073E59"/><stop offset="1" stop-color="#08A99D"/></linearGradient>
-    <linearGradient id="line" x1="0" x2="1"><stop stop-color="#39E1CA"/><stop offset=".5" stop-color="#FFC15C"/><stop offset="1" stop-color="#FF6A4D"/></linearGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06152B"><animate attributeName="stop-color" values="#06152B;#102B55;#06152B" dur="9s" repeatCount="indefinite"/></stop>
+      <stop offset="0.52" stop-color="#0B6D78"><animate attributeName="stop-color" values="#0B6D78;#0BB7A5;#0B6D78" dur="9s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#123E5D"><animate attributeName="stop-color" values="#123E5D;#1B5672;#123E5D" dur="9s" repeatCount="indefinite"/></stop>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" x2="1"><stop stop-color="#39E1CA"/><stop offset=".5" stop-color="#FFC15C"/><stop offset="1" stop-color="#FF6A4D"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
+    <path id="route" d="M55 126 C180 30 275 190 405 106 S625 30 760 106 S1000 190 1145 72"/>
   </defs>
-  <rect width="1200" height="190" rx="34" fill="url(#bg)"/>
-  <circle cx="600" cy="95" r="58" fill="#41E1CB" opacity=".14" filter="url(#glow)"><animate attributeName="r" values="45;75;45" dur="3.8s" repeatCount="indefinite"/></circle>
-  <path d="M55 104 C190 24 282 178 420 96 S650 26 790 96 S1010 174 1145 78" fill="none" stroke="#B7FFF0" stroke-opacity=".22" stroke-width="2"/>
-  <path d="M55 104 C190 24 282 178 420 96 S650 26 790 96 S1010 174 1145 78" fill="none" stroke="url(#line)" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 20"><animate attributeName="stroke-dashoffset" from="0" to="-174" dur="4.5s" repeatCount="indefinite"/></path>
+  <rect width="1200" height="220" rx="36" fill="url(#bg)"/>
+  <circle cx="600" cy="108" r="74" fill="#48E5D0" opacity=".13" filter="url(#glow)"><animate attributeName="r" values="55;92;55" dur="4s" repeatCount="indefinite"/></circle>
+  <use href="#route" fill="none" stroke="#C7FFF4" stroke-opacity=".2" stroke-width="2"/>
+  <use href="#route" fill="none" stroke="url(#neon)" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 22"><animate attributeName="stroke-dashoffset" from="0" to="-180" dur="4.5s" repeatCount="indefinite"/></use>
+  <g fill="#D9FFF7">
+    <circle r="4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+    <circle r="3" opacity=".7"><animateMotion dur="7s" begin="-2s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+  </g>
   <g font-family="Arial, sans-serif" text-anchor="middle">
-    <g transform="translate(135 69)"><circle r="27" fill="#5C3A21" stroke="#FFC15C" stroke-width="2"><animate attributeName="r" values="24;29;24" dur="3s" repeatCount="indefinite"/></circle><text y="8" font-size="24">🐎</text><text y="54" fill="#fff" font-size="11">الفروسية</text></g>
-    <g transform="translate(320 119)"><circle r="27" fill="#0F5570" stroke="#39E1CA" stroke-width="2"><animate attributeName="r" values="24;29;24" dur="3.4s" repeatCount="indefinite"/></circle><text y="8" font-size="24">🚴</text><text y="54" fill="#fff" font-size="11">الدراجات</text></g>
-    <g transform="translate(480 65)"><circle r="27" fill="#087F93" stroke="#6DEFE0" stroke-width="2"><animate attributeName="r" values="24;29;24" dur="3.8s" repeatCount="indefinite"/></circle><text y="8" font-size="24">🏊</text><text y="54" fill="#fff" font-size="11">السباحة</text></g>
-    <g transform="translate(720 65)"><circle r="27" fill="#7A482D" stroke="#FF8B59" stroke-width="2"><animate attributeName="r" values="24;29;24" dur="3.2s" repeatCount="indefinite"/></circle><text y="8" font-size="24">🧗</text><text y="54" fill="#fff" font-size="11">التسلق</text></g>
-    <g transform="translate(880 119)"><circle r="27" fill="#182957" stroke="#FF9B42" stroke-width="2"><animate attributeName="r" values="24;29;24" dur="3.6s" repeatCount="indefinite"/></circle><text y="8" font-size="24">🔫</text><text y="54" fill="#fff" font-size="11">الرماية</text></g>
-    <g transform="translate(1065 69)"><circle r="27" fill="#15549A" stroke="#FF7A4C" stroke-width="2"><animate attributeName="r" values="24;29;24" dur="3.1s" repeatCount="indefinite"/></circle><text y="8" font-size="24">🪂</text><text y="54" fill="#fff" font-size="11">الطيران</text></g>
-    <text x="600" y="102" fill="#FFFFFF" font-size="16" font-weight="700">اختر مغامرتك</text>
-    <text x="600" y="126" fill="#C7FFF4" font-size="11">كل نشاط له إيقاعه · وكل تجربة لها لونها</text>
+    <g transform="translate(105 83)"><circle r="29" fill="#294D78" stroke="#7DE6D4" stroke-width="2"><animate attributeName="r" values="26;31;26" dur="3.1s" repeatCount="indefinite"/></circle><text y="9" font-size="25">🧭</text><text y="59" fill="#fff" font-size="11">استكشف</text></g>
+    <g transform="translate(245 151)"><circle r="29" fill="#5C3A21" stroke="#FFC15C" stroke-width="2"><animate attributeName="r" values="26;31;26" dur="3.4s" repeatCount="indefinite"/></circle><text y="9" font-size="25">🐎</text><text y="59" fill="#fff" font-size="11">الفروسية</text></g>
+    <g transform="translate(390 72)"><circle r="29" fill="#0F5570" stroke="#39E1CA" stroke-width="2"><animate attributeName="r" values="26;31;26" dur="3.7s" repeatCount="indefinite"/></circle><text y="9" font-size="25">🚴</text><text y="59" fill="#fff" font-size="11">الدراجات</text></g>
+    <g transform="translate(600 108)"><circle r="42" fill="#092C4B" stroke="#FFC15C" stroke-width="3"><animate attributeName="r" values="37;46;37" dur="3.2s" repeatCount="indefinite"/></circle><text y="10" font-size="28">🏆</text><text y="72" fill="#FFFFFF" font-size="16" font-weight="700">اختر مغامرتك</text></g>
+    <g transform="translate(810 72)"><circle r="29" fill="#087F93" stroke="#6DEFE0" stroke-width="2"><animate attributeName="r" values="26;31;26" dur="3.5s" repeatCount="indefinite"/></circle><text y="9" font-size="25">🏊</text><text y="59" fill="#fff" font-size="11">السباحة</text></g>
+    <g transform="translate(955 151)"><circle r="29" fill="#182957" stroke="#FF9B42" stroke-width="2"><animate attributeName="r" values="26;31;26" dur="3.8s" repeatCount="indefinite"/></circle><text y="9" font-size="25">🔫</text><text y="59" fill="#fff" font-size="11">الرماية</text></g>
+    <g transform="translate(1095 83)"><circle r="29" fill="#15549A" stroke="#FF7A4C" stroke-width="2"><animate attributeName="r" values="26;31;26" dur="3.2s" repeatCount="indefinite"/></circle><text y="9" font-size="25">🪂</text><text y="59" fill="#fff" font-size="11">الطيران</text></g>
+    <text x="600" y="190" fill="#C7FFF4" font-size="11">كل نشاط له إيقاعه · وكل تجربة لها لونها · تحرك واستكشف</text>
   </g>
 </svg>
