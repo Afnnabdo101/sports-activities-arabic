@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" role="img" aria-label="فاصل متحرك لنهاية شرح المشروع">
+  <rect width="1200" height="150" rx="30" fill="#071b33"/>
+  <path d="M70 105 Q300 15 520 82 T1130 48" fill="none" stroke="#35cbb9" stroke-width="3" opacity=".7" stroke-dasharray="7 15"><animate attributeName="stroke-dashoffset" from="0" to="-132" dur="4s" repeatCount="indefinite"/></path>
+  <g transform="translate(600 75)"><circle r="22" fill="#ffb15a"><animate attributeName="r" values="17;25;17" dur="2.4s" repeatCount="indefinite"/></circle><path d="M0-12L5 0L0 12L-5 0Z" fill="#071b33"/></g>
+  <text x="600" y="34" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">خطوتك التالية تبدأ هنا</text>
+</svg>

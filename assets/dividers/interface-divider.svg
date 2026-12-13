@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" role="img" aria-label="فاصل متحرك بين وصف الواجهة وبنية المشروع">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#ff6b4a"/><stop offset=".5" stop-color="#ffb15a"/><stop offset="1" stop-color="#7de6d4"/></linearGradient></defs>
+  <rect width="1200" height="150" rx="30" fill="#101b2b"/>
+  <g fill="none" stroke="url(#g)" stroke-width="3" opacity=".9"><circle cx="600" cy="75" r="32"><animate attributeName="r" values="25;40;25" dur="4s" repeatCount="indefinite"/></circle><circle cx="600" cy="75" r="55" opacity=".35"><animate attributeName="r" values="45;70;45" dur="4s" repeatCount="indefinite"/></circle><path d="M90 75H500M700 75h410" stroke-dasharray="8 16"><animate attributeName="stroke-dashoffset" from="0" to="-96" dur="3s" repeatCount="indefinite"/></path></g>
+  <g fill="#fff" font-family="Arial, sans-serif" text-anchor="middle"><text x="600" y="80" font-size="16">واجهة تتحرك معك</text><text x="600" y="112" font-size="12" opacity=".58">هدوء · وضوح · تفاعل</text></g>
+</svg>
