@@ -70,6 +70,29 @@
 
 <p align="center"><img src="assets/dividers/interface-divider.svg" alt="فاصل Flutter Widgets" width="100%" /></p>
 
+<p align="center"><img src="assets/dividers/project-divider.svg" alt="فاصل التصور البياني" width="100%" /></p>
+
+## تصور توزيع الأنشطة واستخدامها
+
+> **تنبيه:** هذه النسب توضيحية مؤقتة لغرض تصميم الواجهة وليست بيانات استخدام فعلية. يمكن استبدالها لاحقًا ببيانات Analytics حقيقية دون تغيير شكل الرسم.
+
+<p align="center">
+  <img src="assets/visualizations/activity_usage_distribution.png" alt="رسم بياني يوضح توزيع استخدام الأنشطة الرياضية والترفيهية" width="100%" />
+</p>
+
+### ملخص التوزيع التوضيحي
+
+| النشاط | النسبة التوضيحية |
+| --- | ---: |
+| ركوب الخيل | 24 |
+| ركوب الدراجات | 21 |
+| السباحة | 18 |
+| التسلق | 14 |
+| الرماية | 12 |
+| الطيران الشراعي | 11 |
+
+الرسم يجمع بين **مخطط دائري حلقي** يوضح حصة كل نشاط، و**مخطط شريطي** يسهل مقارنة الاهتمام بين الأنشطة. ملف المصدر القابل للتحديث محفوظ في [activity_usage_data.csv](assets/visualizations/activity_usage_data.csv).
+
 ## Flutter Widgets داخل التطبيق
 
 > هذا القسم يوضح المكوّنات التفاعلية الأساسية داخل التطبيق، ويمكن فتح كل بطاقة لرؤية دورها.
@@ -208,7 +231,8 @@ sports_activities_arabic/
 │   └── main.dart                 # التطبيق والواجهات والحركة التفاعلية
 ├── assets/
 │   ├── activity_motion.svg       # الأصل البصري المتحرك
-│   └── dividers/                  # فواصل SVG متحركة بين أقسام README
+│   ├── dividers/                  # فواصل SVG متحركة بين أقسام README
+│   └── visualizations/             # الرسوم البيانية وملفات البيانات
 ├── preview/
 │   └── index.html                # معاينة مرئية مستقلة للتصميم
 ├── test/
