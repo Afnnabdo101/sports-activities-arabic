@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -762,7 +764,139 @@ class _MainAppShellState extends State<MainAppShell> {
 }
 
 /// ============================================================================
-/// 5. الشاشة الأولى: شاشة التفاصيل (ActivityDetailsScreen)
+/// 5. بانر بصري حي: الحركة هنا تدار من Flutter مباشرة، لأن flutter_svg لا يشغّل SMIL.
+class AnimatedActivityBanner extends StatefulWidget {
+  final ActivityThemePalette theme;
+  final String activityName;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  const AnimatedActivityBanner({
+    super.key,
+    required this.theme,
+    required this.activityName,
+    required this.icon,
+    required this.onTap,
+  });
+
+  @override
+  State<AnimatedActivityBanner> createState() => _AnimatedActivityBannerState();
+}
+
+class _AnimatedActivityBannerState extends State<AnimatedActivityBanner>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 10),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = widget.theme;
+    return Semantics(
+      button: true,
+      label: 'ابدأ مغامرتك في ${widget.activityName}',
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              final pulse = 0.94 + (0.06 * (0.5 + 0.5 *
+                  math.sin(_controller.value * math.pi * 2)));
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topRight,
+                        end: Alignment.bottomLeft,
+                        colors: [theme.primary, theme.secondary, theme.accent],
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    right: -30 + (18 * math.sin(_controller.value * math.pi * 2)),
+                    top: -48,
+                    child: Container(
+                      width: 180,
+                      height: 180,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withOpacity(0.11),
+                      ),
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: Transform.rotate(
+                      angle: (_controller.value * math.pi * 2) * 0.08,
+                      child: Transform.scale(
+                        scale: pulse,
+                        child: SvgPicture.asset(
+                          'assets/activity_motion.svg',
+                          fit: BoxFit.cover,
+                          colorFilter: ColorFilter.mode(
+                            Colors.white.withOpacity(0.82),
+                            BlendMode.modulate,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    right: 22,
+                    top: 18,
+                    child: Icon(widget.icon, color: Colors.white.withOpacity(0.9), size: 28),
+                  ),
+                  Positioned(
+                    right: 22,
+                    bottom: 18,
+                    left: 22,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'مغامرتك تبدأ بخطوة',
+                          style: TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          'اكتشف ${widget.activityName}',
+                          style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          'اضغط لاستكشاف التجربة',
+                          style: TextStyle(color: Colors.white70, fontSize: 10),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 6. الشاشة الأولى: شاشة التفاصيل (ActivityDetailsScreen)
 /// ============================================================================
 
 class ActivityDetailsScreen extends StatelessWidget {
@@ -790,29 +924,24 @@ class ActivityDetailsScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // بانر بصري متحرك يختصر روح الاستكشاف والحركة في التطبيق.
+          // بانر بصري حي يختصر روح الاستكشاف والحركة في التطبيق.
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
-            child: GestureDetector(
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('ابدأ مغامرتك في ${activity.name} الآن'),
-                    backgroundColor: theme.primary,
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
-              },
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: AspectRatio(
-                  aspectRatio: 2.35,
-                  child: SvgPicture.asset(
-                    'assets/activity_motion.svg',
-                    fit: BoxFit.cover,
-                    semanticsLabel: 'مغامرتك تبدأ بخطوة',
-                  ),
-                ),
+            child: SizedBox(
+              height: 182,
+              child: AnimatedActivityBanner(
+                theme: theme,
+                activityName: activity.name,
+                icon: activity.icon,
+                onTap: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('ابدأ مغامرتك في ${activity.name} الآن'),
+                      backgroundColor: theme.primary,
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                },
               ),
             ),
           ),
