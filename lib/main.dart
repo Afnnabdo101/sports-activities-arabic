@@ -793,14 +793,25 @@ class ActivityDetailsScreen extends StatelessWidget {
           // بانر بصري متحرك يختصر روح الاستكشاف والحركة في التطبيق.
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: AspectRatio(
-                aspectRatio: 2.35,
-                child: SvgPicture.asset(
-                  'assets/activity_motion.svg',
-                  fit: BoxFit.cover,
-                  semanticsLabel: 'مغامرتك تبدأ بخطوة',
+            child: GestureDetector(
+              onTap: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('ابدأ مغامرتك في ${activity.name} الآن'),
+                    backgroundColor: theme.primary,
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+              },
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: AspectRatio(
+                  aspectRatio: 2.35,
+                  child: SvgPicture.asset(
+                    'assets/activity_motion.svg',
+                    fit: BoxFit.cover,
+                    semanticsLabel: 'مغامرتك تبدأ بخطوة',
+                  ),
                 ),
               ),
             ),
