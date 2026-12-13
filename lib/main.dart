@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 void main() {
   runApp(const SportsActivitiesApp());
@@ -789,6 +790,21 @@ class ActivityDetailsScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // بانر بصري متحرك يختصر روح الاستكشاف والحركة في التطبيق.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: AspectRatio(
+                aspectRatio: 2.35,
+                child: SvgPicture.asset(
+                  'assets/activity_motion.svg',
+                  fit: BoxFit.cover,
+                  semanticsLabel: 'مغامرتك تبدأ بخطوة',
+                ),
+              ),
+            ),
+          ),
           // 1. صورة الغلاف الرئيسية (Hero Image) مع التدرج اللوني الخاص بالنشاط
       Stack(
         children: [
