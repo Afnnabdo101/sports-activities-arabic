@@ -55,6 +55,118 @@
 
 <p align="center"><img src="assets/dividers/project-divider.svg" alt="فاصل متحرك" width="100%" /></p>
 
+<p align="center"><img src="assets/dividers/interface-divider.svg" alt="فاصل Flutter Widgets" width="100%" /></p>
+
+## Flutter Widgets داخل التطبيق
+
+> هذا القسم يوضح المكوّنات التفاعلية الأساسية داخل التطبيق، ويمكن فتح كل بطاقة لرؤية دورها.
+
+<details>
+<summary><strong>AnimatedActivityBanner — البانر الحي</strong></summary>
+
+بانر مخصص لكل نشاط يحتوي على الرمز، الاسم، التدرج اللوني، التوهج، الدوران الهادئ، والنقر لعرض رسالة تفاعلية.
+
+```dart
+AnimatedActivityBanner(
+  theme: activity.theme,
+  activityName: activity.name,
+  glyph: activityGlyph(activity.id),
+  onTap: () => showSnackBar('ابدأ مغامرتك الآن'),
+)
+```
+
+</details>
+
+<details>
+<summary><strong>ActivitySelector — شريط اختيار النشاط</strong></summary>
+
+شريط أفقي يعرض رمزًا مخصصًا لكل نشاط. عند الاختيار يحدث تكبير بسيط وانتقال ناعم للون البطاقة.
+
+```dart
+AnimatedScale(
+  scale: isSelected ? 1.03 : 1.0,
+  duration: const Duration(milliseconds: 320),
+  child: ActivityChip(
+    glyph: activityGlyph(activity.id),
+    label: activity.name,
+  ),
+)
+```
+
+</details>
+
+<details>
+<summary><strong>ActivityDetailsScreen — تفاصيل التجربة</strong></summary>
+
+تعرض صورة النشاط، التقييم، الموقع، السعر، المدة، المستوى، التجهيزات، والوصف مع أزرار المفضلة والحجز.
+
+```dart
+AnimatedSwitcher(
+  duration: const Duration(milliseconds: 420),
+  child: ActivityDetailsScreen(
+    key: ValueKey(activity.id),
+    activity: activity,
+  ),
+)
+```
+
+</details>
+
+<details>
+<summary><strong>ActivityGroupsScreen — المجموعات</strong></summary>
+
+تسمح باستعراض مجموعات النشاط والانضمام إليها أو إلغاء الانضمام مع تحديث فوري للحالة ورسالة تأكيد.
+
+```dart
+ActivityGroupsScreen(
+  activity: activity,
+  joinedGroupIds: joinedGroupIds,
+  onToggleJoin: toggleJoinGroup,
+)
+```
+
+</details>
+
+<details>
+<summary><strong>BookingBottomSheet — تأكيد الحجز</strong></summary>
+
+نافذة سفلية هادئة لتأكيد التجربة والسعر والتجهيزات قبل إتمام الحجز.
+
+```dart
+showModalBottomSheet(
+  context: context,
+  builder: (_) => BookingSummary(activity: currentActivity),
+)
+```
+
+</details>
+
+## خريطة التفاعل
+
+| العنصر | التفاعل | النتيجة |
+| --- | --- | --- |
+| رمز النشاط | نقر | تغيير الهوية اللونية والمحتوى بحركة ناعمة |
+| البانر الرئيسي | نقر | رسالة تشجيعية مرتبطة بالنشاط الحالي |
+| زر المفضلة | نقر | إضافة أو إزالة النشاط من المفضلة |
+| تبويب المجموعات | نقر | انتقال متحرك إلى مجموعات النشاط |
+| بطاقة المجموعة | نقر | انضمام أو إلغاء الانضمام فورًا |
+| زر الحجز | نقر | فتح نافذة تأكيد الحجز |
+| الفواصل في README | عرض | مسارات ضوئية وأيقونات رياضية نابضة |
+
+## دورة حالة الواجهة
+
+```mermaid
+flowchart LR
+    A[اختيار نشاط] --> B[تبديل اللون والرمز]
+    B --> C[AnimatedActivityBanner]
+    C --> D{اختيار الإجراء}
+    D -->|استكشاف| E[تفاصيل التجربة]
+    D -->|المجموعات| F[ActivityGroupsScreen]
+    D -->|حجز| G[BookingBottomSheet]
+    F --> H[تحديث حالة الانضمام]
+    G --> I[تأكيد الحجز]
+```
+
 ## البنية
 
 ```text
