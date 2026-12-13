@@ -15,6 +15,21 @@
   <circle cx="600" cy="108" r="74" fill="#48E5D0" opacity=".13" filter="url(#glow)"><animate attributeName="r" values="55;92;55" dur="4s" repeatCount="indefinite"/></circle>
   <use href="#route" fill="none" stroke="#C7FFF4" stroke-opacity=".2" stroke-width="2"/>
   <use href="#route" fill="none" stroke="url(#neon)" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 22"><animate attributeName="stroke-dashoffset" from="0" to="-180" dur="4.5s" repeatCount="indefinite"/></use>
+  <!-- ضوء متموج يمر فوق المسار ويعطي إحساسًا بالحركة المستمرة -->
+  <path d="M30 54 C210 8 330 100 510 48 S820 5 1170 45" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="2" stroke-dasharray="3 18">
+    <animate attributeName="stroke-dashoffset" from="0" to="-126" dur="3.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".15;.55;.15" dur="4.8s" repeatCount="indefinite"/>
+  </path>
+  <path d="M70 178 C250 125 370 205 560 158 S880 125 1140 165" fill="none" stroke="#39E1CA" stroke-opacity=".28" stroke-width="3" stroke-dasharray="2 24">
+    <animate attributeName="stroke-dashoffset" from="0" to="150" dur="5.2s" repeatCount="indefinite"/>
+  </path>
+  <!-- نجوم صغيرة متطايرة بسرعات وتأخيرات مختلفة -->
+  <g fill="#FFFFFF">
+    <g><circle cx="170" cy="38" r="2"><animate attributeName="opacity" values=".15;1;.15" dur="2.1s" repeatCount="indefinite"/></circle><path d="M170 27v22M159 38h22" opacity=".45"><animateTransform attributeName="transform" type="rotate" from="0 170 38" to="180 170 38" dur="4s" repeatCount="indefinite"/></path></g>
+    <g><circle cx="520" cy="30" r="2.5"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="-.7s" repeatCount="indefinite"/></circle><path d="M520 17v26M507 30h26" opacity=".4"><animateTransform attributeName="transform" type="rotate" from="45 520 30" to="225 520 30" dur="5s" repeatCount="indefinite"/></path></g>
+    <g><circle cx="900" cy="38" r="2"><animate attributeName="opacity" values=".15;1;.15" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/></circle><path d="M900 27v22M889 38h22" opacity=".45"><animateTransform attributeName="transform" type="rotate" from="0 900 38" to="180 900 38" dur="4.5s" repeatCount="indefinite"/></path></g>
+    <g><circle cx="1040" cy="188" r="2.5"><animate attributeName="opacity" values=".15;1;.15" dur="3s" begin="-1.8s" repeatCount="indefinite"/></circle><path d="M1040 176v24M1028 188h24" opacity=".4"><animateTransform attributeName="transform" type="rotate" from="30 1040 188" to="210 1040 188" dur="5.5s" repeatCount="indefinite"/></path></g>
+  </g>
   <g fill="#D9FFF7">
     <circle r="4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
     <circle r="3" opacity=".7"><animateMotion dur="7s" begin="-2s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
