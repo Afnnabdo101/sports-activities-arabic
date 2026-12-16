@@ -467,10 +467,101 @@ class SportsActivitiesApp extends StatelessWidget {
         useMaterial3: true,
         fontFamily: 'Cairo', // يُنصح بإضافة خط Cairo في pubspec.yaml
       ),
-      home: const MainAppShell(),
+      home: const ComprehensiveAppShell(),
     );
   }
 }
+
+import 'package:flutter/material.dart';
+
+class ComprehensiveAppShell extends StatefulWidget {
+  const ComprehensiveAppShell({super.key});
+  @override State<ComprehensiveAppShell> createState() => _ComprehensiveAppShellState();
+}
+
+class _ComprehensiveAppShellState extends State<ComprehensiveAppShell> {
+  int tab = 0;
+  final Set<String> favorites = {'cycling'};
+  final Set<String> bookings = {'horseback'};
+
+  Color get brand => const Color(0xFF0A7F78);
+  Color get ink => const Color(0xFF123047);
+  Color get bg => const Color(0xFFF4F8F7);
+
+  void openActivity(ActivityModel item) => Navigator.push(context, MaterialPageRoute(builder: (_) => ActivityFullScreen(item: item, onFavorite: () => setState(() => favorites.toggle(item.id)), isFavorite: favorites.contains(item.id), onBook: () { setState(() => bookings.add(item.id)); Navigator.pop(context); setState(() => tab = 3); }))); 
+
+  @override Widget build(BuildContext context) {
+    final pages = [
+      HomeDashboard(onOpen: openActivity, favorites: favorites, bookings: bookings),
+      ExploreScreen(onOpen: openActivity, favorites: favorites),
+      GroupsHub(onOpen: openActivity),
+      BookingsScreen(bookings: bookings, onOpen: openActivity),
+      ProfileScreen(onSettings: () {}),
+    ];
+    return Theme(
+      data: Theme.of(context).copyWith(scaffoldBackgroundColor: bg, colorScheme: ColorScheme.fromSeed(seedColor: brand), fontFamily: 'Cairo'),
+      child: Scaffold(
+        body: IndexedStack(index: tab, children: pages),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: tab, onDestinationSelected: (i) => setState(() => tab = i),
+          backgroundColor: Colors.white, indicatorColor: brand.withOpacity(.13),
+          destinations: const [
+            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_rounded), label: 'الرئيسية'),
+            NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore_rounded), label: 'استكشف'),
+            NavigationDestination(icon: Icon(Icons.groups_outlined), selectedIcon: Icon(Icons.groups_rounded), label: 'المجموعات'),
+            NavigationDestination(icon: Icon(Icons.event_available_outlined), selectedIcon: Icon(Icons.event_available_rounded), label: 'حجوزاتي'),
+            NavigationDestination(icon: Icon(Icons.person_outline_rounded), selectedIcon: Icon(Icons.person_rounded), label: 'حسابي'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class HomeDashboard extends StatelessWidget {
+  final void Function(ActivityModel) onOpen; final Set<String> favorites; final Set<String> bookings;
+  const HomeDashboard({super.key, required this.onOpen, required this.favorites, required this.bookings});
+  @override Widget build(BuildContext context) {
+    final featured = kActivitiesData.take(3).toList();
+    return SafeArea(child: CustomScrollView(slivers: [
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 18, 20, 10), child: Row(children: [
+        const CircleAvatar(radius: 24, backgroundImage: NetworkImage('https://i.pravatar.cc/120?img=12')),
+        const SizedBox(width: 12), const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('مرحباً بك يا مغامر 👋', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)), Text('جاهز لاكتشاف تجربة جديدة؟', style: TextStyle(color: Colors.black54, fontSize: 12))])),
+        IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none_rounded)),
+      ]))),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10), child: Container(height: 190, padding: const EdgeInsets.all(22), decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF073B5C), Color(0xFF0A8C82)]), borderRadius: BorderRadius.circular(28)), child: Stack(children: [
+        const Positioned(right: -15, bottom: -25, child: Icon(Icons.explore_rounded, size: 170, color: Colors.white12)),
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('مغامرتك القادمة\nتبدأ من هنا', style: TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w900, height: 1.25)), const Spacer(), ElevatedButton.icon(onPressed: () {}, icon: const Icon(Icons.arrow_back_rounded, size: 17), label: const Text('اكتشف الأنشطة'), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFFC15C), foregroundColor: const Color(0xFF123047), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))))])
+      ])))),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 18, 20, 10), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('استكشف حسب الاهتمام', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)), TextButton(onPressed: () {}, child: const Text('عرض الكل'))]))),
+      SliverToBoxAdapter(child: SizedBox(height: 86, child: ListView.separated(padding: const EdgeInsets.symmetric(horizontal: 20), scrollDirection: Axis.horizontal, itemCount: kActivitiesData.length, separatorBuilder: (_, __) => const SizedBox(width: 12), itemBuilder: (_, i) { final a=kActivitiesData[i]; return Container(width: 82, padding: const EdgeInsets.all(9), decoration: BoxDecoration(color: a.theme.surfaceSoft, borderRadius: BorderRadius.circular(18)), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text(activityGlyph(a.id), style: const TextStyle(fontSize: 25)), const SizedBox(height: 3), Text(a.name, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: a.theme.primary))])); }))),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 22, 20, 10), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('تجارب مقترحة لك', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)), TextButton(onPressed: () {}, child: const Text('الأكثر شعبية'))]))),
+      SliverList(delegate: SliverChildBuilderDelegate((_, i) => ActivityCompactCard(item: featured[i], onTap: () => onOpen(featured[i]), isFavorite: favorites.contains(featured[i].id)), childCount: featured.length)),
+      const SliverToBoxAdapter(child: SizedBox(height: 24)),
+    ]));
+  }
+}
+
+class ExploreScreen extends StatefulWidget { final void Function(ActivityModel) onOpen; final Set<String> favorites; const ExploreScreen({super.key, required this.onOpen, required this.favorites}); @override State<ExploreScreen> createState()=>_ExploreScreenState(); }
+class _ExploreScreenState extends State<ExploreScreen> { String query=''; int filter=0; @override Widget build(BuildContext context) { final list=kActivitiesData.where((a)=>query.isEmpty||a.name.contains(query)||a.category.contains(query)).toList(); return SafeArea(child: CustomScrollView(slivers: [SliverAppBar(title: const Text('استكشف المغامرات', style: TextStyle(fontWeight: FontWeight.w900)), pinned: true, backgroundColor: const Color(0xFFF4F8F7), surfaceTintColor: Colors.transparent, bottom: PreferredSize(preferredSize: const Size.fromHeight(112), child: Column(children: [Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8), child: TextField(onChanged:(v)=>setState(()=>query=v), decoration: InputDecoration hintText:'ابحث عن نشاط أو موقع', prefixIcon: const Icon(Icons.search_rounded), suffixIcon: const Icon(Icons.tune_rounded), filled:true, fillColor:Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none)))), SizedBox(height:45, child: ListView.separated(padding: const EdgeInsets.symmetric(horizontal:20), scrollDirection:Axis.horizontal, itemCount:4, separatorBuilder:(_,__)=>const SizedBox(width:8), itemBuilder:(_,i){final labels=['الكل','الأعلى تقييماً','قريب مني','للمبتدئين']; return ChoiceChip(label:Text(labels[i]), selected:filter==i, onSelected:(_)=>setState(()=>filter=i));}))]))), SliverPadding(padding: const EdgeInsets.fromLTRB(20, 16, 20, 30), sliver: SliverList(delegate: SliverChildBuilderDelegate((_,i)=>ActivityCompactCard(item:list[i], onTap:()=>widget.onOpen(list[i]), isFavorite:widget.favorites.contains(list[i].id)), childCount:list.length))) ])); } }
+
+class ActivityCompactCard extends StatelessWidget { final ActivityModel item; final VoidCallback onTap; final bool isFavorite; const ActivityCompactCard({super.key, required this.item, required this.onTap, required this.isFavorite}); @override Widget build(BuildContext context)=>GestureDetector(onTap:onTap, child: Container(margin: const EdgeInsets.only(bottom:14), decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(22), boxShadow:[BoxShadow(color:Colors.black.withOpacity(.05), blurRadius:16, offset:const Offset(0,6))]), child:Row(children:[ClipRRect(borderRadius:const BorderRadius.horizontal(right:Radius.circular(22)), child:SizedBox(width:118,height:142, child:Image.network(item.heroImgUrl, fit:BoxFit.cover, errorBuilder:(_,__,___)=>Container(color:item.theme.surfaceSoft, child:Center(child:Text(activityGlyph(item.id),style:const TextStyle(fontSize:38))))))), Expanded(child:Padding(padding:const EdgeInsets.all(14), child:Column(crossAxisAlignment:CrossAxisAlignment.start, children:[Row(children:[Expanded(child:Text(item.name, style:TextStyle(color:item.theme.primary,fontSize:12,fontWeight:FontWeight.bold))), Icon(isFavorite?Icons.favorite:Icons.favorite_border, color:isFavorite?Colors.red:item.theme.textMuted, size:20)]), const SizedBox(height:7), Text(item.title, maxLines:2, overflow:TextOverflow.ellipsis, style:const TextStyle(fontSize:15,fontWeight:FontWeight.w900,height:1.3)), const SizedBox(height:9), Row(children:[Icon(Icons.star_rounded,color:const Color(0xFFFFB423),size:17), const SizedBox(width:3), Text('${item.rating} (${item.reviewsCount})', style:const TextStyle(fontSize:11,color:Colors.black54)), const Spacer(), Text(item.price, style:TextStyle(color:item.theme.primary,fontWeight:FontWeight.w900))])])))])); }
+
+class ActivityFullScreen extends StatelessWidget { final ActivityModel item; final VoidCallback onFavorite,onBook; final bool isFavorite; const ActivityFullScreen({super.key,required this.item,required this.onFavorite,required this.onBook,required this.isFavorite}); @override Widget build(BuildContext context)=>Scaffold(body:CustomScrollView(slivers:[SliverAppBar(expandedHeight:285,pinned:true,backgroundColor:item.theme.primary, actions:[IconButton(onPressed:onFavorite,icon:Icon(isFavorite?Icons.favorite:Icons.favorite_border,color:Colors.white)),IconButton(onPressed:()=>ShareButton.share(context),icon:const Icon(Icons.ios_share_rounded,color:Colors.white))], flexibleSpace:FlexibleSpaceBar(background:Stack(fit:StackFit.expand,children:[Image.network(item.heroImgUrl,fit:BoxFit.cover,errorBuilder:(_,__,___)=>Container(color:item.theme.primary)), Container(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.transparent,Colors.black87]))), Positioned(right:20,bottom:22,left:20,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(activityGlyph(item.id),style:const TextStyle(fontSize:34)),Text(item.title,style:const TextStyle(color:Colors.white,fontSize:22,fontWeight:FontWeight.w900,height:1.25))]))]))), SliverToBoxAdapter(child:Padding(padding:const EdgeInsets.fromLTRB(20,20,20,110), child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[const Icon(Icons.location_on_rounded,size:18,color:Color(0xFF0A7F78)),const SizedBox(width:5),Expanded(child:Text(item.locationSub,style:const TextStyle(color:Colors.black54))),const Icon(Icons.star_rounded,color:Color(0xFFFFB423)),Text(item.rating,style:const TextStyle(fontWeight:FontWeight.bold))]), const SizedBox(height:20), Row(children:[InfoPill(icon:Icons.schedule_rounded,label:item.duration),const SizedBox(width:8),InfoPill(icon:Icons.signal_cellular_alt_rounded,label:item.level)]), const SizedBox(height:24), const Text('عن التجربة',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),const SizedBox(height:8),Text(item.description,style:const TextStyle(height:1.7,color:Colors.black54)),const SizedBox(height:24),const Text('ماذا يتضمن الحجز؟',style:TextStyle(fontSize:19,fontWeight:FontWeight.w900)),const SizedBox(height:10),Wrap(spacing:8,runSpacing:8,children:item.equipment.map((e)=>Chip(avatar:const Icon(Icons.check_circle_rounded,size:17,color:Color(0xFF0A7F78)),label:Text(e))).toList())]))), SliverToBoxAdapter(child:PositionedBookingBar(item:item,onBook:onBook))])); }
+}
+class InfoPill extends StatelessWidget { final IconData icon; final String label; const InfoPill({super.key,required this.icon,required this.label}); @override Widget build(BuildContext context)=>Expanded(child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:const Color(0xFFEAF4F1),borderRadius:BorderRadius.circular(15)),child:Row(children:[Icon(icon,size:18,color:const Color(0xFF0A7F78)),const SizedBox(width:7),Expanded(child:Text(label,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:11,fontWeight:FontWeight.bold)))]))); }
+class PositionedBookingBar extends StatelessWidget { final ActivityModel item; final VoidCallback onBook; const PositionedBookingBar({super.key,required this.item,required this.onBook}); @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.fromLTRB(20,12,20,20),decoration:const BoxDecoration(color:Colors.white,boxShadow:[BoxShadow(color:Colors.black12,blurRadius:15)]),child:Row(children:[Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('يبدأ من',style:TextStyle(color:Colors.black54,fontSize:11)),Text(item.price,style:TextStyle(fontWeight:FontWeight.w900,fontSize:19,color:item.theme.primary))]),const Spacer(),ElevatedButton(onPressed:onBook,style:ElevatedButton.styleFrom(backgroundColor:item.theme.accent,foregroundColor:item.theme.accentText,padding:const EdgeInsets.symmetric(horizontal:28,vertical:14),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),child:const Text('احجز الآن',style:TextStyle(fontWeight:FontWeight.w900))) ])); }
+
+class GroupsHub extends StatelessWidget { final void Function(ActivityModel) onOpen; const GroupsHub({super.key,required this.onOpen}); @override Widget build(BuildContext context)=>SafeArea(child:CustomScrollView(slivers:[const SliverAppBar(title:Text('مجتمع المغامرين',style:TextStyle(fontWeight:FontWeight.w900)),pinned:true,backgroundColor:Colors.transparent),SliverToBoxAdapter(child:Padding(padding:EdgeInsets.fromLTRB(20,10,20,20),child:Text('انضم إلى أشخاص يشاركونك الشغف، وخططوا للمغامرة القادمة معاً.',style:TextStyle(color:Colors.black54,height:1.5)))),SliverList(delegate:SliverChildBuilderDelegate((_,i){final a=kActivitiesData[i]; final g=a.groups.first; return Container(margin:const EdgeInsets.fromLTRB(20,0,20,14),padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(20)),child:Row(children:[CircleAvatar(radius:28,backgroundColor:a.theme.surfaceSoft,child:Text(activityGlyph(a.id),style:const TextStyle(fontSize:25))),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(g.title,style:const TextStyle(fontWeight:FontWeight.w900)),Text('${g.schedule} • ${g.members}/${g.maxMembers} عضو',style:const TextStyle(fontSize:11,color:Colors.black54)),const SizedBox(height:7),LinearProgressIndicator(value:g.members/g.maxMembers,color:a.theme.primary,backgroundColor:a.theme.surfaceSoft)])),const SizedBox(width:8),IconButton(onPressed:()=>onOpen(a),icon:Icon(Icons.arrow_back_ios_new_rounded,color:a.theme.primary,size:18))]));},childCount:kActivitiesData.length))])); }
+
+class BookingsScreen extends StatelessWidget { final Set<String> bookings; final void Function(ActivityModel) onOpen; const BookingsScreen({super.key,required this.bookings,required this.onOpen}); @override Widget build(BuildContext context){final list=kActivitiesData.where((a)=>bookings.contains(a.id)).toList(); return SafeArea(child:CustomScrollView(slivers:[const SliverAppBar(title:Text('حجوزاتي',style:TextStyle(fontWeight:FontWeight.w900)),pinned:true,backgroundColor:Colors.transparent), SliverToBoxAdapter(child:Container(margin:const EdgeInsets.fromLTRB(20,10,20,20),padding:const EdgeInsets.all(18),decoration:BoxDecoration(color:const Color(0xFF0A7F78),borderRadius:BorderRadius.circular(22)),child:const Row(children:[Icon(Icons.calendar_month_rounded,color:Colors.white,size:34),SizedBox(width:14),Expanded(child:Text('رحلاتك القادمة تظهر هنا\nلا تفوّت موعد مغامرتك!',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w800,height:1.5)))]))), SliverList(delegate:SliverChildBuilderDelegate((_,i)=>ActivityCompactCard(item:list[i],onTap:()=>onOpen(list[i]),isFavorite:false),childCount:list.length))]));}}
+
+class ProfileScreen extends StatelessWidget { final VoidCallback onSettings; const ProfileScreen({super.key,required this.onSettings}); @override Widget build(BuildContext context)=>SafeArea(child:ListView(padding:const EdgeInsets.fromLTRB(20,24,20,40),children:[const Center(child:CircleAvatar(radius:46,backgroundImage:NetworkImage('https://i.pravatar.cc/160?img=12'))),const SizedBox(height:12),const Center(child:Text('أحمد المغامر',style:TextStyle(fontSize:21,fontWeight:FontWeight.w900))),const Center(child:Text('استكشف • شارك • استمتع',style:TextStyle(color:Colors.black54))),const SizedBox(height:24),Container(padding:const EdgeInsets.symmetric(vertical:18),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(20)),child:const Row(mainAxisAlignment:MainAxisAlignment.spaceAround,children:[ProfileStat(value:'12',label:'مغامرة'),ProfileStat(value:'8',label:'مجموعة'),ProfileStat(value:'4.9',label:'التقييم')])),const SizedBox(height:20),ProfileTile(icon:Icons.favorite_rounded,title:'المفضلة',onTap:(){}),ProfileTile(icon:Icons.workspace_premium_rounded,title:'إنجازاتي وشاراتي',onTap:(){}),ProfileTile(icon:Icons.notifications_none_rounded,title:'الإشعارات',onTap:(){}),ProfileTile(icon:Icons.settings_outlined,title:'الإعدادات',onTap:onSettings),ProfileTile(icon:Icons.help_outline_rounded,title:'المساعدة والدعم',onTap:(){}),])); }
+class ProfileStat extends StatelessWidget { final String value,label; const ProfileStat({super.key,required this.value,required this.label}); @override Widget build(BuildContext context)=>Column(children:[Text(value,style:const TextStyle(fontWeight:FontWeight.w900,fontSize:20,color:Color(0xFF0A7F78))),Text(label,style:const TextStyle(fontSize:11,color:Colors.black54))]); }
+class ProfileTile extends StatelessWidget { final IconData icon; final String title; final VoidCallback onTap; const ProfileTile({super.key,required this.icon,required this.title,required this.onTap}); @override Widget build(BuildContext context)=>ListTile(onTap:onTap,contentPadding:const EdgeInsets.symmetric(vertical:3),leading:CircleAvatar(backgroundColor:const Color(0xFFE6F3F0),child:Icon(icon,color:const Color(0xFF0A7F78),size:20)),title:Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),trailing:const Icon(Icons.arrow_back_ios_new_rounded,size:16,color:Colors.black38)); }
+class ShareButton { static void share(BuildContext context)=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تم تجهيز رابط مشاركة التجربة'))); }
+extension ToggleSet on Set<String> { void toggle(String value) { contains(value) ? remove(value) : add(value); } }
+
 
 /// ============================================================================
 /// 4. الهيكل الرئيسي للتطبيق (شريط اختيار النشاط + الشاشات + الشريط السفلي)
