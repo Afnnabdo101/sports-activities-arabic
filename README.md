@@ -3,7 +3,7 @@
 # اكتشف مغامرتك الترفيهية وشاركها🌍
 
 <p align="center">
-  <img src="assets/activity_motion.svg" alt="مغامرتك تبدأ بخطوة" width="100%" />
+  <a href="preview/index.html"><img src="assets/readme-banner.svg" alt="اكتشف مغامرتك الترفيهية وشاركها" width="100%" /></a>
 </p>
 
 <p align="center">
@@ -20,13 +20,13 @@
 <p align="center">
   <a href="preview/index.html"><img src="https://img.shields.io/badge/▶%20شاهد%20المعاينة-0B7F78?style=for-the-badge&logoColor=white" alt="شاهد المعاينة" /></a>
   <a href="#flutter-widgets-داخل-التطبيق"><img src="https://img.shields.io/badge/▣%20استكشف%20Widgets-123D5A?style=for-the-badge&logoColor=white" alt="استكشف Widgets" /></a>
-  <a href="assets/activity_motion.svg"><img src="https://img.shields.io/badge/✦%20افتح%20SVG-FFC15C?style=for-the-badge&logoColor=071B33" alt="افتح SVG" /></a>
+  <a href="assets/readme-banner.svg"><img src="https://img.shields.io/badge/✦%20افتح%20البانر%20SVG-FFC15C?style=for-the-badge&logoColor=071B33" alt="افتح بانر SVG" /></a>
 </p>
 
 <p align="center">
   <a href="preview/index.html">معاينة التصميم التفاعلية</a>
   ·
-  <a href="assets/activity_motion.svg">فتح SVG</a>
+  <a href="assets/readme-banner.svg">فتح بانر SVG</a>
 </p>
 
 ## فهرس سريع
@@ -281,7 +281,8 @@ sports_activities_arabic/
 ├── lib/
 │   └── main.dart                 # التطبيق والواجهات والحركة التفاعلية
 ├── assets/
-│   ├── activity_motion.svg       # الأصل البصري المتحرك
+│   ├── activity_motion.svg       # أصل بصري داخل التطبيق
+│   ├── readme-banner.svg         # بانر README المتحرك
 │   ├── dividers/                  # فواصل SVG متحركة بين أقسام README
 │   └── visualizations/             # الرسوم البيانية وملفات البيانات
 ├── preview/
