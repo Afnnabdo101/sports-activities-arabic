@@ -118,6 +118,22 @@
 
 الرسم يجمع بين **مخطط دائري حلقي** يوضح حصة كل نشاط، و**مخطط شريطي** يسهل مقارنة الاهتمام بين الأنشطة. ملف المصدر القابل للتحديث محفوظ في [activity_usage_data.csv](assets/visualizations/activity_usage_data.csv).
 
+## 📱 شاشات التطبيق الرئيسية — Mockups
+
+> نماذج واجهة توضيحية تعكس تجربة Flutter والهوية البصرية المقترحة. هذه الصور ليست لقطات تشغيل نهائية، ويمكن استبدالها لاحقًا بلقطات من المحاكي.
+
+<table>
+<tr>
+<td align="center"><strong>🧭 الاستكشاف</strong><br/><img src="assets/mockups/discover-screen.svg" alt="Mockup شاشة استكشاف الأنشطة" width="220"/><br/><sub>اختيار النشاط واكتشاف التجارب</sub></td>
+<td align="center"><strong>👥 المجموعات</strong><br/><img src="assets/mockups/groups-screen.svg" alt="Mockup شاشة المجموعات" width="220"/><br/><sub>العثور على أشخاص يشاركونك الشغف</sub></td>
+<td align="center"><strong>🎟️ تأكيد الحجز</strong><br/><img src="assets/mockups/booking-screen.svg" alt="Mockup شاشة تأكيد الحجز" width="220"/><br/><sub>مراجعة التفاصيل وتأكيد التجربة</sub></td>
+</tr>
+</table>
+
+### رحلة الواجهة
+
+`🧭 استكشف`  →  `👥 انضم إلى مجموعة`  →  `❤️ احفظ تجربتك`  →  `🎟️ احجز وانطلق`
+
 ## 🧩 Flutter Widgets داخل التطبيق
 
 > هذا القسم يوضح المكوّنات التفاعلية الأساسية داخل التطبيق، ويمكن فتح كل بطاقة لرؤية دورها.
