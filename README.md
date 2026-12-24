@@ -18,8 +18,6 @@
 </p>
 
 <p align="center">
-  <a href="preview/index.html">معاينة التصميم</a>
-  ·
   <a href="#المزايا">المزايا</a>
   ·
   <a href="#التشغيل">التشغيل</a>
@@ -55,10 +53,6 @@
 - صور للأنشطة مع تصميم بديل عند تعذّر تحميل الصورة.
 
 ## معاينة الواجهة
-
-<p align="center">
-  <a href="preview/index.html"><strong>افتح المعاينة التفاعلية</strong></a>
-</p>
 
 <p align="center">
   <img src="assets/mockups/discover-screen.svg" alt="تصور شاشة استكشاف الأنشطة" width="220" />
