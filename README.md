@@ -122,7 +122,6 @@ sports-activities-arabic/
 │   ├── adventure_illustration.png
 │   ├── activity_motion.svg
 │   ├── readme-banner-gun.png
-│   ├── dividers/
 │   └── visualizations/
 ├── test/
 ├── pubspec.yaml
