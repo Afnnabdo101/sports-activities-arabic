@@ -101,18 +101,14 @@ class ActivityModel {
 
 String activityGlyph(String id) {
   switch (id) {
-    case 'horseback':
-      return '🐎';
-    case 'cycling':
-      return '🚴';
-    case 'swimming':
-      return '🏊';
-    case 'climbing':
+    case 'mountain-climbing':
       return '🧗';
-    case 'archery':
-      return '🔫';
-    case 'paragliding':
-      return '🪂';
+    case 'star-camping':
+      return '⛺';
+    case 'desert-safari':
+      return '🐪';
+    case 'deep-diving':
+      return '🤿';
     default:
       return '★';
   }
@@ -123,324 +119,142 @@ String activityGlyph(String id) {
 /// ============================================================================
 
 final List<ActivityModel> kActivitiesData = [
-  // 1. ركوب الخيل
+  // 1. تسلق الجبال
   ActivityModel(
-    id: 'horseback',
-    name: 'ركوب الخيل',
-    icon: Icons.emoji_events_rounded,
-    theme: const ActivityThemePalette(
-      primary: Color(0xFF5C3A21),     // بني السرج (30%)
-      secondary: Color(0xFF1F4532),   // أخضر غابي
-      accent: Color(0xFFC59B6D),      // ذهبي دافئ (10%)
-      accentText: Colors.white,
-      bgTint: Color(0xFFF7F3EB),      // بيج رملي (60%)
-      surfaceSoft: Color(0xFFE8DFD1),
-      textMain: Color(0xFF1E1B18),
-      textMuted: Color(0xFF6B635B),
-    ),
-    category: 'فروسية وطبيعة',
-    title: 'مسار الفروسية بين الواحات والغابات',
-    locationSub: 'محمية الوادي الأخضر - إسطبلات الأصايل',
-    rating: '4.9',
-    reviewsCount: '164',
-    heroImgUrl: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80',
-    duration: 'ساعتان',
-    level: 'جميع المستويات',
-    locationShort: 'المسار الغابي',
-    price: '350 ر.س',
-    description:
-        'انطلق في رحلة فروسية استثنائية على صهوة الخيول العربية الأصيلة عبر المسارات الطبيعية المظللة بالأشجار والكثبان الهادئة، مع تدريب تمهيدي وإشراف نخبة من الفرسان المعتمدين.',
-    equipment: ['خوذة أمان احترافية', 'سرج جلدي مريح', 'مدرب مرافق', 'ضيافة عربية أصيلة', 'تأمين شامل'],
-    groups: [
-      ActivityGroupModel(
-        id: 'hb-1',
-        title: 'فرسان الفجر في الوادي',
-        schedule: 'السبت • 6:30 صباحاً',
-        members: 14,
-        maxMembers: 18,
-        tag: 'نهاية الأسبوع',
-        location: 'إسطبلات الواحة',
-        coverUrl: 'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80',
-      ),
-      ActivityGroupModel(
-        id: 'hb-2',
-        title: 'أساسيات التوازن والتحكم للمبتدئين',
-        schedule: 'الثلاثاء والخميس • 4:30 عصراً',
-        members: 9,
-        maxMembers: 12,
-        tag: 'للمبتدئين',
-        location: 'الميدان الداخلي المظلل',
-        coverUrl: 'https://images.unsplash.com/photo-1534773728080-33d31da27ae5?auto=format&fit=crop&w=800&q=80',
-      ),
-      ActivityGroupModel(
-        id: 'hb-3',
-        title: 'نخبة قفز الحواجز والمسارات الطويلة',
-        schedule: 'الجمعة • 4:00 عصراً',
-        members: 11,
-        maxMembers: 14,
-        tag: 'محترفين',
-        location: 'مضمار الفروسية الملكي',
-        coverUrl: 'https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?auto=format&fit=crop&w=800&q=80',
-      ),
-    ],
-  ),
-
-  // 2. ركوب الدراجات
-  ActivityModel(
-    id: 'cycling',
-    name: 'ركوب الدراجات',
-    icon: Icons.directions_bike_rounded,
-    theme: const ActivityThemePalette(
-      primary: Color(0xFF0F2537),     // كحلي عميق (30%)
-      secondary: Color(0xFF1B5E7A),   // أزرق بحري
-      accent: Color(0xFF2CA6A4),      // أخضر مائي (10%)
-      accentText: Colors.white,
-      bgTint: Color(0xFFF2F7F9),      // ضبابي ناعم (60%)
-      surfaceSoft: Color(0xFFDFECEF),
-      textMain: Color(0xFF0F2537),
-      textMuted: Color(0xFF536B78),
-    ),
-    category: 'تحمل وانطلاق',
-    title: 'جولة الدراجات الهوائية على الكورنيش الساحلي',
-    locationSub: 'المسار البحري المفتوح - الواجهة الشمالية',
-    rating: '4.8',
-    reviewsCount: '215',
-    heroImgUrl: 'https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1000&q=80',
-    duration: '3 ساعات',
-    level: 'متوسط',
-    locationShort: 'المسار الساحلي',
-    price: '180 ر.س',
-    description:
-        'استمتع بالقيادة الانسيابية على مسارات الدراجات المخصصة بمحاذاة البحر، مع دراجات كربون خفيفة الوزن ودعم فني مستمر يضمن لك تجربة رياضية مفعمة بالحيوية.',
-    equipment: ['دراجة طريق كربون', 'خوذة ديناميكية', 'قارورة ترطيب', 'سيارة دعم فني', 'سترة عاكسة'],
-    groups: [
-      ActivityGroupModel(
-        id: 'cy-1',
-        title: 'فريق نسيم البحر الصباحي (40 كم)',
-        schedule: 'السبت • 6:00 صباحاً',
-        members: 24,
-        maxMembers: 30,
-        tag: 'نهاية الأسبوع',
-        location: 'نقطة انطلاق المارينا',
-        coverUrl: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80',
-      ),
-      ActivityGroupModel(
-        id: 'cy-2',
-        title: 'جولة المسار الآمن للمبتدئين',
-        schedule: 'الأربعاء • 5:30 مساءً',
-        members: 16,
-        maxMembers: 20,
-        tag: 'للمبتدئين',
-        location: 'حديقة الواجهة البحرية',
-        coverUrl: 'https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=800&q=80',
-      ),
-    ],
-  ),
-
-  // 3. السباحة
-  ActivityModel(
-    id: 'swimming',
-    name: 'السباحة',
-    icon: Icons.pool_rounded,
-    theme: const ActivityThemePalette(
-      primary: Color(0xFF0A4D68),     // أزرق محيطي (30%)
-      secondary: Color(0xFF088395),   // أزرق سماوي
-      accent: Color(0xFF05BFDB),      // تركواز مشرق (10%)
-      accentText: Color(0xFF06283D),
-      bgTint: Color(0xFFF0FAFC),      // مائي فاتح (60%)
-      surfaceSoft: Color(0xFFD9F1F6),
-      textMain: Color(0xFF083344),
-      textMuted: Color(0xFF4B7482),
-    ),
-    category: 'رياضات مائية',
-    title: 'السباحة الحرة وتقنيات التنفس في المسبح الأولمبي',
-    locationSub: 'نادي المرجان المائي - المسبح البانورامي',
-    rating: '4.9',
-    reviewsCount: '192',
-    heroImgUrl: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1000&q=80',
-    duration: '90 دقيقة',
-    level: 'جميع المستويات',
-    locationShort: 'المسبح الأولمبي',
-    price: '220 ر.س',
-    description:
-        'حسّن كفاءتك المائية ومرونة جسمك في مياه نقية معتدلة الحرارة، بإشراف مدربي سباحة دوليين يركزون على انسيابية الحركة وتنظيم التنفس بأسلوب مريح واحترافي.',
-    equipment: ['نظارات سباحة احترافية', 'قبعة سيليكون', 'لوح طفو تدريبي', 'مناشف فاخرة', 'خزانة خاصة'],
-    groups: [
-      ActivityGroupModel(
-        id: 'sw-1',
-        title: 'نادي السباحة الصباحية واللياقة',
-        schedule: 'الأحد والثلاثاء • 7:00 صباحاً',
-        members: 18,
-        maxMembers: 22,
-        tag: 'نهاية الأسبوع',
-        location: 'المسبح الأولمبي الداخلي',
-        coverUrl: 'https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=800&q=80',
-      ),
-      ActivityGroupModel(
-        id: 'sw-2',
-        title: 'تعلّم السباحة وكسر رهبة الماء',
-        schedule: 'الإثنين والأربعاء • 5:00 مساءً',
-        members: 8,
-        maxMembers: 10,
-        tag: 'للمبتدئين',
-        location: 'حوض التدريب الدافئ',
-        coverUrl: 'https://images.unsplash.com/photo-1560090995-01632a28895b?auto=format&fit=crop&w=800&q=80',
-      ),
-    ],
-  ),
-
-  // 4. التسلق
-  ActivityModel(
-    id: 'climbing',
-    name: 'التسلق',
+    id: 'mountain-climbing',
+    name: 'تسلق الجبال',
     icon: Icons.terrain_rounded,
     theme: const ActivityThemePalette(
-      primary: Color(0xFF4A3525),     // بني صخري (30%)
-      secondary: Color(0xFF7C583A),   // رملي دافئ
-      accent: Color(0xFFC85A32),      // برتقالي ترابي (10%)
+      primary: Color(0xFF4A3525),
+      secondary: Color(0xFF7C583A),
+      accent: Color(0xFFC85A32),
       accentText: Colors.white,
-      bgTint: Color(0xFFF9F5F0),      // كريمي رملي (60%)
+      bgTint: Color(0xFFF9F5F0),
       surfaceSoft: Color(0xFFE6D5B8),
       textMain: Color(0xFF2B1F16),
       textMuted: Color(0xFF726052),
     ),
-    category: 'مغامرة وتحدي',
-    title: 'تسلق الجروف الصخرية والمسارات الجبلية',
-    locationSub: 'جبال طويق - قطاع المنحدرات الرملية',
+    category: 'جبال وتحدي',
+    title: 'تسلق قمم الجبال واكتشاف المسارات الصخرية',
+    locationSub: 'جبال السروات - مسار القمة الشمالية',
     rating: '4.9',
     reviewsCount: '143',
     heroImgUrl: 'https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=1000&q=80',
-    duration: '4 ساعات',
+    duration: '5 ساعات',
     level: 'متوسط إلى متقدم',
-    locationShort: 'الجرف الصخري',
+    locationShort: 'مسار القمة',
     price: '390 ر.س',
-    description:
-        'اختبر قوتك الذهنية والبدنية في تسلق التكوينات الصخرية الطبيعية المذهلة مع تأمين بالحبال الديناميكية وإشراف خبراء تسلق معتمدين دولياً.',
-    equipment: ['حزام أمان (Harness)', 'حبال ديناميكية معتمدة', 'أحذية تسلق خاصة', 'طباشير قبضة', 'خوذة حماية'],
+    description: 'تحدَّ نفسك في رحلة تسلق بين القمم والتكوينات الصخرية مع مرشدين محترفين، تدريب سريع على السلامة، وإطلالات بانورامية تستحق الوصول إليها.',
+    equipment: ['حزام أمان احترافي', 'حبال معتمدة', 'خوذة حماية', 'أحذية تسلق', 'مرشد جبلي'],
     groups: [
       ActivityGroupModel(
-        id: 'cl-1',
-        title: 'مغامرو قمم طويق - نهاية الأسبوع',
-        schedule: 'الجمعة • 7:00 صباحاً',
-        members: 10,
-        maxMembers: 12,
-        tag: 'نهاية الأسبوع',
-        location: 'وادي الصخور الحمراء',
-        coverUrl: 'https://images.unsplash.com/photo-1564769662533-4f00a87b4056?auto=format&fit=crop&w=800&q=80',
-      ),
-      ActivityGroupModel(
-        id: 'cl-2',
-        title: 'أساسيات التسلق الداخلي والعقد الآمنة',
-        schedule: 'الإثنين • 6:30 مساءً',
-        members: 12,
-        maxMembers: 15,
-        tag: 'للمبتدئين',
-        location: 'صالة الجدار الصخري',
-        coverUrl: 'https://images.unsplash.com/photo-1516592673884-4a382d1124c2?auto=format&fit=crop&w=800&q=80',
+        id: 'mc-1', title: 'مغامرو القمم في عطلة الأسبوع', schedule: 'الجمعة • 6:30 صباحاً', members: 10, maxMembers: 14,
+        tag: 'نهاية الأسبوع', location: 'بوابة المسار الجبلي', coverUrl: 'https://images.unsplash.com/photo-1564769662533-4f00a87b4056?auto=format&fit=crop&w=800&q=80',
       ),
     ],
   ),
 
-  // 5. الرماية
+  // 2. التخييم تحت النجوم
   ActivityModel(
-    id: 'archery',
-    name: 'الرماية',
-    icon: Icons.gps_fixed_rounded,
+    id: 'star-camping',
+    name: 'التخييم تحت النجوم',
+    icon: Icons.nightlight_round,
     theme: const ActivityThemePalette(
-      primary: Color(0xFF131E3A),     // كحلي ليلي (30%)
-      secondary: Color(0xFF243665),   // أزرق داكن
-      accent: Color(0xFFD96B27),      // برتقالي عنبري (10%)
-      accentText: Colors.white,
-      bgTint: Color(0xFFF6F6F9),      // عاجي هادئ (60%)
-      surfaceSoft: Color(0xFFEAE6DA),
-      textMain: Color(0xFF131E3A),
-      textMuted: Color(0xFF5C6274),
+      primary: Color(0xFF263B63),
+      secondary: Color(0xFF526B9A),
+      accent: Color(0xFFE2B75D),
+      accentText: Color(0xFF17243E),
+      bgTint: Color(0xFFF4F6FC),
+      surfaceSoft: Color(0xFFE1E7F5),
+      textMain: Color(0xFF17243E),
+      textMuted: Color(0xFF65718A),
     ),
-    category: 'تركيز ودقة',
-    title: 'رماية القوس والسهم الأولمبي والتقليدي',
-    locationSub: 'ميدان النخبة للرماية - الصالة الملكية',
+    category: 'طبيعة وسماء',
+    title: 'ليلة هادئة في البر تحت سماء مليئة بالنجوم',
+    locationSub: 'محمية النجوم - مخيم الوادي الهادئ',
+    rating: '4.8',
+    reviewsCount: '118',
+    heroImgUrl: 'https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1000&q=80',
+    duration: 'ليلة كاملة',
+    level: 'مناسب للجميع',
+    locationShort: 'مخيم الوادي',
+    price: '275 ر.س',
+    description: 'عش تجربة هادئة بعيداً عن ضوضاء المدينة، مع خيمة مجهزة، جلسة حول النار، مراقبة النجوم، وفطور صباحي وسط الطبيعة.',
+    equipment: ['خيمة مجهزة', 'فراش ومستلزمات نوم', 'جلسة نار', 'وجبة عشاء وفطور', 'مرشد للموقع'],
+    groups: [
+      ActivityGroupModel(
+        id: 'sc-1', title: 'رفاق النجوم والليالي الهادئة', schedule: 'الخميس • 5:00 مساءً', members: 16, maxMembers: 22,
+        tag: 'تحت النجوم', location: 'مخيم الوادي الهادئ', coverUrl: 'https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=800&q=80',
+      ),
+    ],
+  ),
+
+  // 3. رحلة السفاري الصحراوية
+  ActivityModel(
+    id: 'desert-safari',
+    name: 'رحلة السفاري الصحراوية',
+    icon: Icons.explore_rounded,
+    theme: const ActivityThemePalette(
+      primary: Color(0xFF80552F),
+      secondary: Color(0xFFB98246),
+      accent: Color(0xFFE6A84D),
+      accentText: Color(0xFF3B2615),
+      bgTint: Color(0xFFFFF8ED),
+      surfaceSoft: Color(0xFFF2DFC4),
+      textMain: Color(0xFF3B2615),
+      textMuted: Color(0xFF806D58),
+    ),
+    category: 'صحراء واستكشاف',
+    title: 'سفاري بين الكثبان وغروب الشمس',
+    locationSub: 'صحراء النفود - بوابة الكثبان الحمراء',
     rating: '4.9',
-    reviewsCount: '178',
-    heroImgUrl: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=80',
-    duration: '90 دقيقة',
-    level: 'جميع المستويات',
-    locationShort: 'الميدان المغلق',
-    price: '260 ر.س',
-    description:
-        'أتقن فنون التركيز الذهني والثبات مع تجربة رماية احترافية بالأقواس الأولمبية والتقليدية، في ميدان مجهز بأهداف إلكترونية دقيقة ومدربين متخصصين.',
-    equipment: ['قوس أولمبي معاير', 'سهام كربون متوازنة', 'واقي ذراع وأصابع', 'هدف إلكتروني', 'جلسة تقييم دقة'],
+    reviewsCount: '207',
+    heroImgUrl: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1000&q=80',
+    duration: '6 ساعات',
+    level: 'مناسب للجميع',
+    locationShort: 'الكثبان الحمراء',
+    price: '320 ر.س',
+    description: 'انطلق في مغامرة صحراوية تجمع القيادة بين الكثبان، ركوب الجمال، مشاهدة الغروب، وجلسة عربية أصيلة تحت سماء الصحراء.',
+    equipment: ['سيارة دفع رباعي', 'مرشد صحراوي', 'ركوب الجمال', 'وجبة شعبية', 'ماء ومشروبات'],
     groups: [
       ActivityGroupModel(
-        id: 'ar-1',
-        title: 'بطولة الدقة الأسبوعية (مسافة 30م)',
-        schedule: 'الخميس • 7:30 مساءً',
-        members: 16,
-        maxMembers: 20,
-        tag: 'نهاية الأسبوع',
-        location: 'ميدان النخبة الرئيسي',
-        coverUrl: 'https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=800&q=80',
-      ),
-      ActivityGroupModel(
-        id: 'ar-2',
-        title: 'مدخل إلى الرماية بالقوس الأولمبي',
-        schedule: 'الثلاثاء • 6:00 مساءً',
-        members: 10,
-        maxMembers: 12,
-        tag: 'للمبتدئين',
-        location: 'صالة التدريب (18 متر)',
-        coverUrl: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80',
+        id: 'ds-1', title: 'قافلة الكثبان وقت الغروب', schedule: 'السبت • 2:30 ظهراً', members: 18, maxMembers: 24,
+        tag: 'غروب الصحراء', location: 'مواقف بوابة النفود', coverUrl: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80',
       ),
     ],
   ),
 
-  // 6. الطيران الشراعي
+  // 4. الغوص في الأعماق
   ActivityModel(
-    id: 'paragliding',
-    name: 'الطيران الشراعي',
-    icon: Icons.paragliding_rounded,
+    id: 'deep-diving',
+    name: 'الغوص في الأعماق',
+    icon: Icons.pool_rounded,
     theme: const ActivityThemePalette(
-      primary: Color(0xFF0D2C54),     // أزرق عميق (30%)
-      secondary: Color(0xFF2B7DE9),   // أزرق سماوي
-      accent: Color(0xFFF26419),      // برتقالي الغروب (10%)
-      accentText: Colors.white,
-      bgTint: Color(0xFFF3F8FE),      // سماوي ناعم (60%)
-      surfaceSoft: Color(0xFFDCEBFC),
-      textMain: Color(0xFF0D2C54),
-      textMuted: Color(0xFF536D8E),
+      primary: Color(0xFF075E78),
+      secondary: Color(0xFF168FA2),
+      accent: Color(0xFF38C6C3),
+      accentText: Color(0xFF073B4C),
+      bgTint: Color(0xFFF0FBFC),
+      surfaceSoft: Color(0xFFD5F0F2),
+      textMain: Color(0xFF073B4C),
+      textMuted: Color(0xFF557D87),
     ),
-    category: 'تحليق وحرية',
-    title: 'التحليق الشراعي المزدوج فوق المرتفعات الخضراء',
-    locationSub: 'مرتفعات السودة - منصة الإقلاع الجبلية',
+    category: 'بحر واكتشاف',
+    title: 'استكشف الشعاب المرجانية في أعماق البحر',
+    locationSub: 'الساحل المرجاني - خليج الشعاب الزرقاء',
     rating: '5.0',
-    reviewsCount: '241',
-    heroImgUrl: 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=1000&q=80',
-    duration: '45 دقيقة تحليق',
-    level: 'لا يتطلب خبرة',
-    locationShort: 'قمة الجبل',
-    price: '580 ر.س',
-    description:
-        'حلّق كالطيور فوق السحاب والمرتفعات الخضراء في تجربة طيران شراعي مزدوج (Tandem) برفقة طيارين محترفين مرخصين، مع توثيق كامل للحظاتك بكاميرا 360 درجة.',
-    equipment: ['مظلة طيران حديثة', 'مقعد تحليق مريح', 'طيار مرخص مرافق', 'تصوير فيديو 4K', 'جهاز اتصال لاسلكي'],
+    reviewsCount: '96',
+    heroImgUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
+    duration: '3 ساعات',
+    level: 'مبتدئ إلى متوسط',
+    locationShort: 'خليج الشعاب',
+    price: '460 ر.س',
+    description: 'انزل إلى عالم مختلف بين الشعاب المرجانية والأسماك الملونة مع مدرب غوص معتمد، شرح قبل النزول، ومعدات آمنة ومتكاملة.',
+    equipment: ['بدلة غوص', 'أسطوانة ومنظم', 'قناع وزعانف', 'مدرب معتمد', 'تصوير تحت الماء'],
     groups: [
       ActivityGroupModel(
-        id: 'pg-1',
-        title: 'تحليق الغروب فوق السحاب',
-        schedule: 'الجمعة • 4:15 عصراً',
-        members: 12,
-        maxMembers: 15,
-        tag: 'نهاية الأسبوع',
-        location: 'منصة الإقلاع الغربية',
-        coverUrl: 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=800&q=80',
-      ),
-      ActivityGroupModel(
-        id: 'pg-2',
-        title: 'دورة التحكم الأرضي للمبتدئين',
-        schedule: 'الأربعاء • 3:30 عصراً',
-        members: 8,
-        maxMembers: 10,
-        tag: 'للمبتدئين',
-        location: 'سهل التدريب المفتوح',
-        coverUrl: 'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=800&q=80',
+        id: 'dd-1', title: 'مستكشفو الشعاب المرجانية', schedule: 'الجمعة • 7:00 صباحاً', members: 8, maxMembers: 12,
+        tag: 'عالم تحت الماء', location: 'مرسى الخليج الأزرق', coverUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
       ),
     ],
   ),
@@ -483,8 +297,8 @@ class ComprehensiveAppShell extends StatefulWidget {
 
 class _ComprehensiveAppShellState extends State<ComprehensiveAppShell> {
   int tab = 0;
-  final Set<String> favorites = {'cycling'};
-  final Set<String> bookings = {'horseback'};
+  final Set<String> favorites = {'star-camping'};
+  final Set<String> bookings = {'mountain-climbing'};
 
   Color get brand => const Color(0xFF0A7F78);
   Color get ink => const Color(0xFF123047);
@@ -527,10 +341,10 @@ class HomeDashboard extends StatelessWidget {
     // توصيات الصفحة الرئيسية تمثل جوهر التطبيق: مغامرات خارجية جماعية
     // وليست أنشطة عامة فقط. نبدأ بتنوع واضح بين الجبال والبحر والسماء.
     final featured = <ActivityModel>[
-      kActivitiesData.firstWhere((a) => a.id == 'horseback'),
-      kActivitiesData.firstWhere((a) => a.id == 'climbing'),
-      kActivitiesData.firstWhere((a) => a.id == 'paragliding'),
-      kActivitiesData.firstWhere((a) => a.id == 'cycling'),
+      kActivitiesData.firstWhere((a) => a.id == 'mountain-climbing'),
+      kActivitiesData.firstWhere((a) => a.id == 'star-camping'),
+      kActivitiesData.firstWhere((a) => a.id == 'desert-safari'),
+      kActivitiesData.firstWhere((a) => a.id == 'deep-diving'),
     ];
     return SafeArea(child: CustomScrollView(slivers: [
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 18, 20, 10), child: Row(children: [
