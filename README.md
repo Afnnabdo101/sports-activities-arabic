@@ -7,6 +7,10 @@
 </p>
 
 <p align="center">
+  <img src="assets/activity_motion.svg" alt="رسوم مغامرات متحركة" width="100%" />
+</p>
+
+<p align="center">
   <strong>من أول خطوة إلى أجمل ذكرى.</strong><br>
   تطبيق Flutter عربي يجمع محبي المغامرات، ويحوّل اكتشاف النشاط إلى تجربة اجتماعية مليئة بالحماس.
 </p>

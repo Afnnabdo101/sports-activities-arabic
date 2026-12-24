@@ -1,48 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
-  <title id="title">مغامرتك تبدأ بخطوة</title>
-  <desc id="desc">رسم متحرك لمسارات ضوئية تتقاطع حول رمز بوصلة، مناسب لتطبيق الأنشطة الرياضية والترفيهية.</desc>
+  <title id="title">اكتشف مغامرتك وشاركها</title>
+  <desc id="desc">مشهد طبيعي متحرك يجمع تسلق الجبال وركوب الدراجات والتخييم والطيران الشراعي وركوب الخيل والسباحة.</desc>
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#071B33"/>
-      <stop offset="0.55" stop-color="#0B4160"/>
-      <stop offset="1" stop-color="#0BB7A5"/>
-    </linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#FFB15A" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFB15A"/>
-      <stop offset="1" stop-color="#FF6B4A" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
-    <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-opacity=".3"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#FFF8E9"/><stop offset="1" stop-color="#F5E7C9"/></linearGradient>
+    <linearGradient id="mountain" x2="1" y2="1"><stop stop-color="#83BDB0"/><stop offset="1" stop-color="#24766C"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#8BD8D1"/><stop offset="1" stop-color="#35A9A7"/></linearGradient>
+    <linearGradient id="orange" x2="1" y2="1"><stop stop-color="#FFB15A"/><stop offset="1" stop-color="#F36D2B"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
   </defs>
-  <rect width="1200" height="520" rx="42" fill="url(#sky)"/>
-  <circle cx="980" cy="70" r="210" fill="#45D6C3" opacity=".16" filter="url(#blur)">
-    <animate attributeName="r" values="180;230;180" dur="8s" repeatCount="indefinite"/>
+  <rect width="1200" height="520" rx="36" fill="url(#sky)"/>
+  <circle cx="950" cy="90" r="52" fill="#FFD47E" opacity=".8"/>
+  <circle cx="950" cy="90" r="72" fill="#FFD47E" opacity=".22" filter="url(#soft)">
+    <animate attributeName="r" values="65;82;65" dur="6s" repeatCount="indefinite"/>
   </circle>
-  <path d="M-40 420 C180 280 280 470 480 330 S820 210 1240 360" fill="none" stroke="#8EE9D8" stroke-opacity=".18" stroke-width="3"/>
-  <path d="M-20 455 C210 300 310 500 520 355 S870 240 1220 390" fill="none" stroke="#FFB15A" stroke-opacity=".5" stroke-width="2" stroke-dasharray="12 18">
-    <animate attributeName="stroke-dashoffset" from="0" to="-180" dur="7s" repeatCount="indefinite"/>
+  <path d="M0 300 L155 110 L270 270 L420 80 L600 300 L760 140 L930 300 L1080 170 L1200 290 V520 H0Z" fill="#B5CFC0"/>
+  <path d="M0 330 L170 170 L300 320 L480 120 L650 330 L830 180 L1010 340 L1150 220 L1200 280 V520 H0Z" fill="url(#mountain)"/>
+  <path d="M420 120 L480 120 L450 165 L480 153 L500 188 L465 175 L438 205 L450 164Z" fill="#FFF8E9" opacity=".9"/>
+  <path d="M0 360 Q210 310 390 360 T760 350 T1200 340 V520 H0Z" fill="#A6BE71"/>
+  <path d="M0 440 Q160 385 320 430 T650 420 T950 430 T1200 400 V520 H0Z" fill="#6C9D65"/>
+  <path d="M0 450 Q170 420 300 455 T580 450 T850 450 T1200 430 V520 H0Z" fill="url(#water)"/>
+  <path d="M0 462 Q160 435 300 465 T590 460 T900 460 T1200 440" fill="none" stroke="#D8FFF0" stroke-width="7" stroke-linecap="round" opacity=".75">
+    <animate attributeName="stroke-dasharray" values="2 18;22 18;2 18" dur="5s" repeatCount="indefinite"/>
   </path>
-  <g filter="url(#shadow)" transform="translate(600 248)">
-    <circle r="112" fill="#FFFFFF" fill-opacity=".1" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="2"/>
-    <circle r="82" fill="#082744" stroke="#7DE6D4" stroke-width="3">
-      <animate attributeName="r" values="78;84;78" dur="4s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M0-60 L20 0 L0 60 L-20 0 Z" fill="#FFB15A">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
-    </path>
-    <path d="M0-60 L-20 0 L0 60 L20 0 Z" fill="#35CBB9" opacity=".9">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
-    </path>
-    <circle r="8" fill="#FFF"/>
+  <!-- pine trees -->
+  <g fill="#07564F">
+    <path d="M70 375 L110 275 L150 375Z M82 345 L110 240 L138 345Z M98 395 H122 V430 H98Z"/>
+    <path d="M1030 370 L1070 265 L1110 370Z M1042 340 L1070 230 L1098 340Z M1058 390 H1082 V430 H1058Z"/>
+    <path d="M1120 400 L1150 320 L1180 400Z M1128 375 L1150 290 L1172 375Z"/>
   </g>
-  <g fill="#FFF" opacity=".85">
-    <circle cx="160" cy="105" r="4"><animate attributeName="opacity" values=".2;1;.2" dur="2.7s" repeatCount="indefinite"/></circle>
-    <circle cx="1040" cy="300" r="5"><animate attributeName="opacity" values="1;.2;1" dur="3.4s" repeatCount="indefinite"/></circle>
-    <circle cx="870" cy="120" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="2.1s" repeatCount="indefinite"/></circle>
+  <!-- tent -->
+  <g transform="translate(165 340)">
+    <path d="M0 105 L70 0 L145 105Z" fill="url(#orange)" stroke="#B95028" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 0 L78 105 H145Z" fill="#E95E2A"/>
+    <path d="M55 105 L75 62 L96 105Z" fill="#743F2D"/>
+    <path d="M0 105 H145" stroke="#744D37" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <rect x="300" y="446" width="600" height="3" rx="2" fill="url(#glow)">
-    <animate attributeName="width" values="440;600;440" dur="5s" repeatCount="indefinite"/>
-    <animate attributeName="x" values="380;300;380" dur="5s" repeatCount="indefinite"/>
-  </rect>
+  <!-- cyclist -->
+  <g transform="translate(340 285)" stroke="#123F3B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="0" cy="72" r="39"/><circle cx="122" cy="72" r="39"/>
+    <path d="M0 72 L45 20 L78 72 L0 72 L60 72 L122 72 L80 12"/>
+    <path d="M75 10 L91 10 M42 20 L30 5"/>
+    <g transform="translate(46 -35)">
+      <circle cx="0" cy="0" r="13" fill="#F2A16B" stroke="none"/>
+      <path d="M-12 -7 Q0 -27 17 -8" fill="#F36D2B" stroke="#07564F" stroke-width="5"/>
+      <path d="M-2 14 L22 42 L42 47" stroke="#F36D2B" stroke-width="15"/>
+      <path d="M20 40 L37 64 L54 65" stroke="#123F3B" stroke-width="12"/>
+      <path d="M18 28 L-5 47 L-15 60" stroke="#07564F" stroke-width="11"/>
+      <path d="M5 22 L-18 15" stroke="#F2A16B" stroke-width="8"/>
+    </g>
+  </g>
+  <!-- horse and rider -->
+  <g transform="translate(650 330)">
+    <path d="M0 65 Q22 28 70 35 L112 49 L145 34 L160 48 L146 68 L130 69 L121 120 L110 120 L105 75 L75 76 L65 124 L53 124 L52 75 L20 85 L8 122 L-4 122 L2 77Z" fill="#8A5035" stroke="#563725" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M140 43 Q164 10 180 32 L168 57 L147 62" fill="#8A5035" stroke="#563725" stroke-width="5"/>
+    <path d="M5 53 Q-18 32 -27 57" fill="none" stroke="#563725" stroke-width="8" stroke-linecap="round"/>
+    <g transform="translate(78 0)">
+      <circle cx="0" cy="0" r="13" fill="#C77B52"/>
+      <path d="M-12 -9 Q0 -29 15 -8" fill="#123F3B"/>
+      <path d="M-5 15 L10 48 L-8 65" fill="none" stroke="#07564F" stroke-width="16" stroke-linecap="round"/>
+      <path d="M4 25 L34 44" stroke="#C77B52" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <animateTransform attributeName="transform" type="translate" values="650 330;650 325;650 330" dur="1.4s" repeatCount="indefinite"/>
+  </g>
+  <!-- paraglider -->
+  <g transform="translate(860 120)">
+    <path d="M-100 10 Q0 -95 105 10 Q0 -20 -100 10Z" fill="url(#orange)" stroke="#B95028" stroke-width="4"/>
+    <path d="M-75 7 L-8 100 M0 -5 L0 100 M80 7 L8 100" fill="none" stroke="#7D5B48" stroke-width="2"/>
+    <circle cx="0" cy="105" r="10" fill="#C77B52"/>
+    <path d="M0 115 L-8 140 M0 120 L15 135 M-8 140 L-20 151 M15 135 L25 149" stroke="#07564F" stroke-width="7" stroke-linecap="round"/>
+    <animateTransform attributeName="transform" type="translate" values="860 120;860 105;860 120" dur="4s" repeatCount="indefinite"/>
+  </g>
+  <!-- climber silhouette on rock -->
+  <path d="M480 120 L535 85 L575 170 L535 205 L505 185Z" fill="#C8A98A"/>
+  <g transform="translate(520 175)" stroke="#07564F" stroke-width="9" stroke-linecap="round" fill="none">
+    <circle cx="0" cy="-35" r="11" fill="#C77B52" stroke="none"/>
+    <path d="M0 -20 L-12 12 L12 30 M-8 -8 L-35 -28 M-5 -8 L20 -38 M12 30 L-10 55 M12 30 L35 53"/>
+    <path d="M-35 -28 L-45 -43" stroke="#F36D2B" stroke-width="5"/>
+  </g>
+  <!-- swimmer -->
+  <g transform="translate(920 450)">
+    <path d="M-55 0 Q-25 -22 5 0 T65 0" fill="none" stroke="#E8FFF7" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="0" cy="-18" r="14" fill="#C77B52"/>
+    <path d="M-4 -5 Q-25 8 -45 0" fill="none" stroke="#F36D2B" stroke-width="13" stroke-linecap="round"/>
+    <path d="M-35 -3 L-55 -28" stroke="#C77B52" stroke-width="9" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" values="0 -35 -3;18 -35 -3;0 -35 -3" dur="1.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <!-- floating adventure sparks -->
+  <g fill="#F36D2B">
+    <path d="M275 105 q8 -18 16 0 q-8 18 -16 0Z"><animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur="3s" repeatCount="indefinite"/></path>
+    <circle cx="1010" cy="205" r="6"><animate attributeName="r" values="4;8;4" dur="2.4s" repeatCount="indefinite"/></circle>
+  </g>
+  <path d="M32 492 Q250 470 420 492 T800 492 T1168 480" fill="none" stroke="#FFF8E9" stroke-width="3" opacity=".65"/>
 </svg>
