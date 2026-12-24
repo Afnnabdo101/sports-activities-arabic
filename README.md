@@ -7,10 +7,6 @@
 </p>
 
 <p align="center">
-  <img src="assets/activity_motion.svg" alt="رسوم مغامرات متحركة" width="100%" />
-</p>
-
-<p align="center">
   <strong>من أول خطوة إلى أجمل ذكرى.</strong><br>
   تطبيق Flutter عربي يجمع محبي المغامرات، ويحوّل اكتشاف النشاط إلى تجربة اجتماعية مليئة بالحماس.
 </p>
@@ -32,25 +28,23 @@
 
 ---
 
+<p align="center"><img src="assets/divider-trail.svg" width="100%" alt="فاصل زخرفي" /></p>
+
 ## الفكرة
 
 **اكتشف مغامرتك الترفيهية وشاركها** هو تطبيق عربي صُمم ليجمع الأشخاص الذين يحبون الحركة والطبيعة والتجارب الجديدة في مساحة واحدة. يختار المستخدم المغامرة التي تناسبه، يقرأ تفاصيلها، يتعرّف على أشخاص يشاركونه الاهتمام، ثم ينضم إلى مجموعة ويخطط لتجربة حقيقية معًا.
 
 الهدف ليس مجرد عرض قائمة أنشطة؛ بل بناء مجتمع يشجع على الخروج من الروتين، تجربة شيء جديد، تكوين صداقات، وصناعة ذكريات جماعية بين الجبال والصحراء والبحر والسماء.
 
-## Six Adventures | ست رحلات
+## ست مغامرات، ست طرق لاكتشاف العالم
 
-تعرّف على الأنشطة الستة، وكل نشاط مميز بأيقونته ليسهل التعرف عليه:
+اختر شغفك، تعرّف على تفاصيل النشاط، ثم شارك التجربة مع أشخاص يشبهونك.
 
 <div align="center">
 
-<a href="#mountain-climbing"><img src="https://img.shields.io/badge/🧗_Mountain_Climbing-07564F?style=for-the-badge&labelColor=E6D5B8" alt="Mountain Climbing" /></a>
-<a href="#stargazing-camping"><img src="https://img.shields.io/badge/⛺_Stargazing_Camping-263B63?style=for-the-badge&labelColor=DDE8F5" alt="Stargazing Camping" /></a>
-<a href="#desert-safari"><img src="https://img.shields.io/badge/🐪_Desert_Safari-80552F?style=for-the-badge&labelColor=F2DFC4" alt="Desert Safari" /></a>
-
-<a href="#deep-diving"><img src="https://img.shields.io/badge/🤿_Deep_Diving-075E78?style=for-the-badge&labelColor=D5F0F2" alt="Deep Diving" /></a>
-<a href="#horse-riding"><img src="https://img.shields.io/badge/🐎_Horse_Riding-5C3A21?style=for-the-badge&labelColor=E8DFD1" alt="Horse Riding" /></a>
-<a href="#archery"><img src="https://img.shields.io/badge/🔫_Archery-131E3A?style=for-the-badge&labelColor=EAE6DA" alt="Archery" /></a>
+| 🚵 **Cycling** | 🧗 **Climbing** | 🏇 **Horse Riding** |
+|:---:|:---:|:---:|
+| 🪂 **Paragliding** | 🏹 **Archery** | 🏊 **Swimming** |
 
 </div>
 
@@ -59,14 +53,16 @@
 
 | الأيقونة | النشاط | التجربة |
 | --- | --- | --- |
-| 🧗 | <a id="mountain-climbing"></a>**Mountain Climbing** | تحديات بين القمم والمسارات الصخرية مع مرشدين وتجهيزات أمان. |
-| ⛺ | <a id="stargazing-camping"></a>**Stargazing Camping** | ليالٍ هادئة، جلسات حول النار، ومراقبة السماء بعيدًا عن ضوضاء المدينة. |
-| 🐪 | <a id="desert-safari"></a>**Desert Safari** | استكشاف الكثبان وركوب الجمال ومشاهدة الغروب برفقة مرشد. |
-| 🤿 | <a id="deep-diving"></a>**Deep Diving** | اكتشاف الشعاب المرجانية والحياة البحرية مع مدرب غوص معتمد. |
-| 🐎 | <a id="horse-riding"></a>**Horse Riding** | مسارات طبيعية هادئة وتجربة فروسية مناسبة لمحبي الطبيعة. |
-| 🔫 | <a id="archery"></a>**Archery** | تمارين تركيز ودقة وتحديات ممتعة في بيئة آمنة ومنظمة. |
+| 🚵 | **Cycling** | مسارات بالدراجات بين الطبيعة والطرق المفتوحة. |
+| 🧗 | **Climbing** | تحديات تسلق الجبال والجدران مع مراعاة السلامة. |
+| 🏇 | **Horse Riding** | جولات ممتعة على ظهور الخيل في المسارات الطبيعية. |
+| 🪂 | **Paragliding** | التحليق ومشاهدة المناظر من السماء بإشراف مختصين. |
+| 🏹 | **Archery** | تحديات التركيز والدقة في بيئة تدريب آمنة. |
+| 🏊 | **Swimming** | السباحة والأنشطة المائية والاستمتاع بالماء. |
 
 </details>
+
+<p align="center"><img src="assets/divider-wave.svg" width="100%" alt="فاصل زخرفي" /></p>
 
 ## كيف تعمل التجربة
 
@@ -85,6 +81,8 @@
 ### 3. عِش التجربة
 
 راجع المعدات والمستوى والسعر، ثم أكّد الحجز التجريبي وانطلق نحو مغامرتك القادمة.
+
+<p align="center"><img src="assets/divider-dots.svg" width="100%" alt="فاصل زخرفي" /></p>
 
 ## المزايا
 
@@ -153,6 +151,8 @@ flutter test
 
 توجد الرسوم البيانية داخل `assets/visualizations` لشرح فكرة توزيع الاهتمام بالأنشطة والفئات العمرية. هذه النسب **توضيحية مؤقتة** وليست بيانات استخدام حقيقية أو بيانات مستخدمين.
 
+<p align="center"><img src="assets/divider-trail.svg" width="100%" alt="فاصل زخرفي" /></p>
+
 ## حالة المشروع | قيد التطوير 🚧
 
 **هذا المشروع ما زال قيد العمل والتطوير والتحسين، ولم يصل إلى نسخته النهائية بعد.** نعمل حاليًا على تحسين الواجهات وتجربة الاستخدام، مراجعة التفاصيل، إصلاح الأخطاء، وتطوير التنقل والتفاعلات بين الشاشات.
@@ -170,6 +170,8 @@ flutter test
 | المفضلة والحجز | تفاعل محلي تجريبي |
 | الحسابات وقاعدة البيانات | قيد التطوير |
 | المزامنة والدفع الإلكتروني | مرحلة لاحقة |
+
+<p align="center"><img src="assets/divider-wave.svg" width="100%" alt="فاصل زخرفي" /></p>
 
 ## المساهمة والتطوير
 
