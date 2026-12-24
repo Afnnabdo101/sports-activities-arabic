@@ -90,16 +90,6 @@
 - أيقونات وإيموجيات واضحة تميّز كل مغامرة.
 - صور ورسوم متحركة داخل README لتقديم المشروع بشكل بصري حي.
 
-## مشاهد الواجهة
-
-<p align="center">
-  <img src="assets/mockups/discover-screen.svg" alt="واجهة استكشاف الأنشطة" width="220" />
-  <img src="assets/mockups/groups-screen.svg" alt="واجهة مجموعات المغامرين" width="220" />
-  <img src="assets/mockups/booking-screen.svg" alt="واجهة تأكيد الحجز" width="220" />
-</p>
-
-> هذه الرسوم توضح بنية الواجهات ومسار الاستخدام داخل التطبيق، بينما يتم تنفيذ الواجهات الفعلية داخل Flutter.
-
 ## الهوية البصرية
 
 | اللون | الاستخدام |
@@ -130,7 +120,6 @@ sports-activities-arabic/
 │   ├── activity_motion.svg
 │   ├── readme-banner-gun.png
 │   ├── dividers/
-│   ├── mockups/
 │   └── visualizations/
 ├── test/
 ├── pubspec.yaml
