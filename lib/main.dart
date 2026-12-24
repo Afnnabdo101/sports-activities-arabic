@@ -122,7 +122,7 @@ final List<ActivityModel> kActivitiesData = [
   // 1. تسلق الجبال
   ActivityModel(
     id: 'mountain-climbing',
-    name: 'تسلق الجبال',
+    name: 'Mountain Climbing',
     icon: Icons.terrain_rounded,
     theme: const ActivityThemePalette(
       primary: Color(0xFF4A3525),
@@ -157,7 +157,7 @@ final List<ActivityModel> kActivitiesData = [
   // 2. التخييم تحت النجوم
   ActivityModel(
     id: 'star-camping',
-    name: 'التخييم تحت النجوم',
+    name: 'Stargazing Camping',
     icon: Icons.nightlight_round,
     theme: const ActivityThemePalette(
       primary: Color(0xFF263B63),
@@ -192,7 +192,7 @@ final List<ActivityModel> kActivitiesData = [
   // 3. رحلة السفاري الصحراوية
   ActivityModel(
     id: 'desert-safari',
-    name: 'رحلة السفاري الصحراوية',
+    name: 'Desert Safari',
     icon: Icons.explore_rounded,
     theme: const ActivityThemePalette(
       primary: Color(0xFF80552F),
@@ -227,7 +227,7 @@ final List<ActivityModel> kActivitiesData = [
   // 4. الغوص في الأعماق
   ActivityModel(
     id: 'deep-diving',
-    name: 'الغوص في الأعماق',
+    name: 'Deep Diving',
     icon: Icons.pool_rounded,
     theme: const ActivityThemePalette(
       primary: Color(0xFF075E78),
@@ -271,7 +271,7 @@ class SportsActivitiesApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'تطبيق الأنشطة الرياضية والترفيهية',
+      title: 'اكتشف مغامرتك وشاركها',
       // ضبط اتجاه التطبيق بالكامل للغة العربية (RTL)
       builder: (context, child) {
         return Directionality(
