@@ -28,7 +28,7 @@
 
 ---
 
-<p align="center"><img src="assets/divider-trail.svg" width="100%" alt="فاصل زخرفي" /></p>
+<p align="center"><img src="assets/divider-trail.svg" width="100%" alt="فاصل زخرفي لمسارات الجبال" /></p>
 
 ## الفكرة
 
@@ -36,33 +36,18 @@
 
 الهدف ليس مجرد عرض قائمة أنشطة؛ بل بناء مجتمع يشجع على الخروج من الروتين، تجربة شيء جديد، تكوين صداقات، وصناعة ذكريات جماعية بين الجبال والصحراء والبحر والسماء.
 
-## ست مغامرات، ست طرق لاكتشاف العالم
+## الأنشطة
 
-اختر شغفك، تعرّف على تفاصيل النشاط، ثم شارك التجربة مع أشخاص يشبهونك.
-
-<div align="center">
-
-| 🚵 **Cycling** | 🧗 **Climbing** | 🏇 **Horse Riding** |
-|:---:|:---:|:---:|
-| 🪂 **Paragliding** | 🏹 **Archery** | 🏊 **Swimming** |
-
-</div>
-
-<details open>
-<summary><strong>🧭 اختر نوع المغامرة لعرض التفاصيل</strong></summary>
+ست تجارب مختلفة، يجمعها حب الاستكشاف والحركة. اختر النشاط الذي يناسبك وتعرّف على فكرته:
 
 | الأيقونة | النشاط | التجربة |
-| --- | --- | --- |
-| 🚵 | **Cycling** | مسارات بالدراجات بين الطبيعة والطرق المفتوحة. |
-| 🧗 | **Climbing** | تحديات تسلق الجبال والجدران مع مراعاة السلامة. |
-| 🏇 | **Horse Riding** | جولات ممتعة على ظهور الخيل في المسارات الطبيعية. |
-| 🪂 | **Paragliding** | التحليق ومشاهدة المناظر من السماء بإشراف مختصين. |
-| 🏹 | **Archery** | تحديات التركيز والدقة في بيئة تدريب آمنة. |
-| 🏊 | **Swimming** | السباحة والأنشطة المائية والاستمتاع بالماء. |
-
-</details>
-
-<p align="center"><img src="assets/divider-wave.svg" width="100%" alt="فاصل زخرفي" /></p>
+|:---:|---|---|
+| 🚵 | **Cycling – ركوب الدراجات** | مسارات بالدراجات بين الطبيعة والطرق المفتوحة. |
+| 🧗 | **Climbing – التسلق** | تحديات تسلق الجبال والجدران مع مراعاة السلامة. |
+| 🏇 | **Horse Riding – ركوب الخيل** | جولات ممتعة على ظهور الخيل في المسارات الطبيعية. |
+| 🪂 | **Paragliding – الطيران الشراعي** | التحليق ومشاهدة المناظر من السماء بإشراف مختصين. |
+| 🏹 | **Archery – الرماية** | تحديات التركيز والدقة في بيئة تدريب آمنة. |
+| 🏊 | **Swimming – السباحة** | السباحة والأنشطة المائية والاستمتاع بالماء. |
 
 ## كيف تعمل التجربة
 
@@ -82,8 +67,6 @@
 
 راجع المعدات والمستوى والسعر، ثم أكّد الحجز التجريبي وانطلق نحو مغامرتك القادمة.
 
-<p align="center"><img src="assets/divider-dots.svg" width="100%" alt="فاصل زخرفي" /></p>
-
 ## المزايا
 
 - واجهة عربية كاملة باتجاه من اليمين إلى اليسار RTL.
@@ -95,8 +78,7 @@
 - إضافة الأنشطة إلى المفضلة وإزالتها.
 - حجز تجريبي من خلال واجهة واضحة وسهلة.
 - حركات Flutter باستخدام `AnimationController` و`AnimatedSwitcher` و`AnimatedScale`.
-- أيقونات وإيموجيات واضحة تميّز كل مغامرة.
-- صور ورسوم متحركة داخل README لتقديم المشروع بشكل بصري حي.
+- أيقونات وإيموجيات واضحة تميّز كل نشاط.
 
 ## الهوية البصرية
 
@@ -115,7 +97,9 @@
 - **flutter_svg** لعرض الرسوم المتجهة داخل التطبيق.
 - **AnimationController** وواجهات Flutter المتحركة.
 
-## بنية المشروع
+## بنية المستودع
+
+تم فصل ملفات التطبيق عن وسائط README والرسوم التوضيحية حتى يكون الوصول إلى كل نوع من الملفات أوضح:
 
 ```text
 sports-activities-arabic/
@@ -123,14 +107,27 @@ sports-activities-arabic/
 │   ├── main.dart
 │   └── welcome_screen.dart
 ├── assets/
-│   ├── adventure_illustration.png
 │   ├── activity_motion.svg
-│   ├── readme-banner-gun.png
+│   ├── adventure_illustration.png
+│   ├── divider-trail.svg
 │   └── visualizations/
+│       ├── activity_usage_by_age.csv
+│       ├── activity_usage_by_age.png
+│       ├── activity_usage_data.csv
+│       └── activity_usage_distribution.png
+├── releases/
+│   └── first-welcome-screen.zip
 ├── test/
+│   └── widget_test.dart
 ├── pubspec.yaml
+├── .gitignore
 └── README.md
 ```
+
+- `activity_motion.svg` و`adventure_illustration.png`: أصول يستخدمها التطبيق.
+- `divider-trail.svg`: فاصل زخرفي مستخدم في هذا الملف التعريفي.
+- `assets/visualizations/`: ملفات البيانات والرسوم التوضيحية.
+- `releases/`: نسخة ZIP محفوظة من شاشة الترحيب.
 
 ## التشغيل
 
@@ -151,7 +148,7 @@ flutter test
 
 توجد الرسوم البيانية داخل `assets/visualizations` لشرح فكرة توزيع الاهتمام بالأنشطة والفئات العمرية. هذه النسب **توضيحية مؤقتة** وليست بيانات استخدام حقيقية أو بيانات مستخدمين.
 
-<p align="center"><img src="assets/divider-trail.svg" width="100%" alt="فاصل زخرفي" /></p>
+<p align="center"><img src="assets/divider-trail.svg" width="100%" alt="فاصل زخرفي لمسارات الجبال" /></p>
 
 ## حالة المشروع | قيد التطوير 🚧
 
@@ -170,8 +167,6 @@ flutter test
 | المفضلة والحجز | تفاعل محلي تجريبي |
 | الحسابات وقاعدة البيانات | قيد التطوير |
 | المزامنة والدفع الإلكتروني | مرحلة لاحقة |
-
-<p align="center"><img src="assets/divider-wave.svg" width="100%" alt="فاصل زخرفي" /></p>
 
 ## المساهمة والتطوير
 
