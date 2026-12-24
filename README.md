@@ -38,13 +38,13 @@
 
 <div align="center">
 
-<a href="#تسلق-الجبال"><img src="https://img.shields.io/badge/🧗_تسلق_الجبال-07564F?style=for-the-badge&labelColor=E6D5B8" alt="تسلق الجبال" /></a>
-<a href="#التخييم-تحت-النجوم"><img src="https://img.shields.io/badge/⛺_التخييم_تحت_النجوم-263B63?style=for-the-badge&labelColor=DDE8F5" alt="التخييم تحت النجوم" /></a>
-<a href="#رحلة-السفاري-الصحراوية"><img src="https://img.shields.io/badge/🐪_السفاري_الصحراوية-80552F?style=for-the-badge&labelColor=F2DFC4" alt="رحلة السفاري الصحراوية" /></a>
+<a href="#mountain-climbing"><img src="https://img.shields.io/badge/🧗_Mountain_Climbing-07564F?style=for-the-badge&labelColor=E6D5B8" alt="Mountain Climbing" /></a>
+<a href="#stargazing-camping"><img src="https://img.shields.io/badge/⛺_Stargazing_Camping-263B63?style=for-the-badge&labelColor=DDE8F5" alt="Stargazing Camping" /></a>
+<a href="#desert-safari"><img src="https://img.shields.io/badge/🐪_Desert_Safari-80552F?style=for-the-badge&labelColor=F2DFC4" alt="Desert Safari" /></a>
 
-<a href="#الغوص-في-الأعماق"><img src="https://img.shields.io/badge/🤿_الغوص_في_الأعماق-075E78?style=for-the-badge&labelColor=D5F0F2" alt="الغوص في الأعماق" /></a>
-<a href="#ركوب-الخيل"><img src="https://img.shields.io/badge/🐎_ركوب_الخيل-5C3A21?style=for-the-badge&labelColor=E8DFD1" alt="ركوب الخيل" /></a>
-<a href="#الرماية"><img src="https://img.shields.io/badge/🔫_الرماية-131E3A?style=for-the-badge&labelColor=EAE6DA" alt="الرماية" /></a>
+<a href="#deep-diving"><img src="https://img.shields.io/badge/🤿_Deep_Diving-075E78?style=for-the-badge&labelColor=D5F0F2" alt="Deep Diving" /></a>
+<a href="#horse-riding"><img src="https://img.shields.io/badge/🐎_Horse_Riding-5C3A21?style=for-the-badge&labelColor=E8DFD1" alt="Horse Riding" /></a>
+<a href="#archery"><img src="https://img.shields.io/badge/🔫_Archery-131E3A?style=for-the-badge&labelColor=EAE6DA" alt="Archery" /></a>
 
 </div>
 
@@ -53,12 +53,12 @@
 
 | الأيقونة | النشاط | التجربة |
 | --- | --- | --- |
-| 🧗 | <a id="تسلق-الجبال"></a>**تسلق الجبال** | تحديات بين القمم والمسارات الصخرية مع مرشدين وتجهيزات أمان. |
-| ⛺ | <a id="التخييم-تحت-النجوم"></a>**التخييم تحت النجوم** | ليالٍ هادئة، جلسات حول النار، ومراقبة السماء بعيدًا عن ضوضاء المدينة. |
-| 🐪 | <a id="رحلة-السفاري-الصحراوية"></a>**رحلة السفاري الصحراوية** | استكشاف الكثبان وركوب الجمال ومشاهدة الغروب برفقة مرشد. |
-| 🤿 | <a id="الغوص-في-الأعماق"></a>**الغوص في الأعماق** | اكتشاف الشعاب المرجانية والحياة البحرية مع مدرب غوص معتمد. |
-| 🐎 | <a id="ركوب-الخيل"></a>**ركوب الخيل** | مسارات طبيعية هادئة وتجربة فروسية مناسبة لمحبي الطبيعة. |
-| 🔫 | <a id="الرماية"></a>**الرماية** | تمارين تركيز ودقة وتحديات ممتعة في بيئة آمنة ومنظمة. |
+| 🧗 | <a id="mountain-climbing"></a>**Mountain Climbing** | تحديات بين القمم والمسارات الصخرية مع مرشدين وتجهيزات أمان. |
+| ⛺ | <a id="stargazing-camping"></a>**Stargazing Camping** | ليالٍ هادئة، جلسات حول النار، ومراقبة السماء بعيدًا عن ضوضاء المدينة. |
+| 🐪 | <a id="desert-safari"></a>**Desert Safari** | استكشاف الكثبان وركوب الجمال ومشاهدة الغروب برفقة مرشد. |
+| 🤿 | <a id="deep-diving"></a>**Deep Diving** | اكتشاف الشعاب المرجانية والحياة البحرية مع مدرب غوص معتمد. |
+| 🐎 | <a id="horse-riding"></a>**Horse Riding** | مسارات طبيعية هادئة وتجربة فروسية مناسبة لمحبي الطبيعة. |
+| 🔫 | <a id="archery"></a>**Archery** | تمارين تركيز ودقة وتحديات ممتعة في بيئة آمنة ومنظمة. |
 
 </details>
 
@@ -150,6 +150,8 @@ flutter test
 ## حالة التطوير
 
 المشروع حاليًا نموذج أولي يركز على تجربة الاستخدام، الهوية البصرية، والتنقل بين الواجهات. التفاعلات الأساسية محلية داخل التطبيق، والبيانات ثابتة في الكود إلى حين ربط قاعدة بيانات وخدمات خلفية.
+
+> **تنبيه التطوير:** المشروع ما زال قيد العمل والتطوير والتحسين. بعض الواجهات والبيانات والتفاعلات الحالية تجريبية وقابلة للتعديل، وقد تظهر تغييرات وإصلاحات جديدة مع تقدم العمل ومشاركة أعضاء الفريق.
 
 | الجزء | الحالة |
 | --- | --- |
