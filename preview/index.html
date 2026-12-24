@@ -1,38 +1,20 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مغامرتك تبدأ بخطوة — Preview</title>
-  <style>
-    :root { --ink:#071b33; --teal:#0bb7a5; --gold:#ffb15a; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; color:#fff; font-family:Arial, sans-serif; background:radial-gradient(circle at 12% 8%, #1b5672, var(--ink) 62%); }
-    .shell { width:min(960px,100%); padding:18px; border:1px solid #ffffff26; border-radius:32px; background:#ffffff0b; box-shadow:0 28px 80px #0005; backdrop-filter:blur(18px); }
-    .hero { position:relative; overflow:hidden; min-height:440px; padding:48px; border-radius:25px; background:linear-gradient(135deg,#0a2948,#0b6a76 58%,#0bb7a5); isolation:isolate; }
-    .hero:before,.hero:after { content:""; position:absolute; border-radius:50%; background:#fff2; filter:blur(3px); z-index:-1; animation:float 7s ease-in-out infinite; }
-    .hero:before { width:300px;height:300px;right:-80px;top:-120px; }
-    .hero:after { width:180px;height:180px;left:-50px;bottom:-80px;animation-delay:-2s; }
-    .copy { position:relative; z-index:2; max-width:470px; }
-    .eyebrow { color:#d3fff5; font-weight:700; letter-spacing:.04em; }
-    h1 { margin:12px 0 10px; font-size:clamp(34px,6vw,64px); line-height:1.02; }
-    p { color:#d8f6f1; line-height:1.8; font-size:17px; }
-    button { border:0; border-radius:999px; padding:14px 24px; color:#12314a; background:var(--gold); font-weight:800; cursor:pointer; box-shadow:0 12px 28px #0003; transition:.25s; }
-    button:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 17px 35px #0005; }
-    .orbit { position:absolute; width:310px;height:310px;left:13%;top:62px;border:1px solid #bafff033;border-radius:50%; animation:spin 14s linear infinite; }
-    .orbit:before,.orbit:after { content:""; position:absolute; width:18px;height:18px;border-radius:50%; background:var(--gold); box-shadow:0 0 22px var(--gold); }
-    .orbit:before { top:40px;right:20px; } .orbit:after { bottom:40px;left:20px;background:#8ee9d8;box-shadow:0 0 22px #8ee9d8; }
-    .compass { position:absolute; left:20%; top:125px; width:185px;height:185px; display:grid;place-items:center;border-radius:50%; background:#072744dd;border:3px solid #7de6d4; box-shadow:0 0 55px #7de6d466; animation:pulse 3.2s ease-in-out infinite; }
-    .needle { width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:70px solid var(--gold); transform:rotate(35deg); animation:needle 8s linear infinite; }
-    .status { margin-top:18px; color:#fff9; font-size:13px; }
-    @keyframes spin { to { transform:rotate(360deg); } } @keyframes needle { to { transform:rotate(395deg); } } @keyframes pulse { 50% { transform:scale(1.06); box-shadow:0 0 85px #7de6d499; } } @keyframes float { 50% { transform:translate(20px,25px) scale(1.1); } }
-    @media(max-width:680px) { .hero{padding:30px;min-height:600px}.orbit{left:50%;top:300px;transform:translateX(-50%)}.compass{left:50%;top:365px;transform:translateX(-50%)} }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة بانر اكتشف مغامرتك</title>
+<style>
+:root{--green:#07564f;--cream:#fff8e9;--orange:#f47a24}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#07564f,#dcebe0 62%,#f2b45d);font-family:Arial,Tahoma,sans-serif;color:var(--green)}.shell{width:min(1180px,100%);background:#fff8e9d9;border:1px solid #ffffffb5;border-radius:30px;padding:18px;box-shadow:0 30px 80px #07564f55}.hero{position:relative;overflow:hidden;border-radius:22px;background:#f7eedb;box-shadow:0 12px 35px #07564f22}.hero img{display:block;width:100%;height:auto}.hotspot{position:absolute;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#07564fe8;border:3px solid var(--cream);box-shadow:0 0 0 0 #f47a2488;color:#fff;font-size:24px;cursor:pointer;transform:translate(-50%,-50%);animation:pulse 2.6s infinite;transition:.25s}.hotspot:hover{transform:translate(-50%,-50%) scale(1.28);background:var(--orange)}.hotspot small{position:absolute;top:53px;white-space:nowrap;background:#07564f;color:var(--cream);padding:7px 10px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:.25s}.hotspot:hover small{opacity:1}.line{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 35%,#fff8e988 50%,transparent 65%);background-size:220% 100%;animation:sweep 6s linear infinite;mix-blend-mode:screen}.controls{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 5px 2px;font-size:13px}.status{color:#35655b}.button{border:0;border-radius:999px;background:var(--green);color:var(--cream);padding:12px 19px;font-weight:700;cursor:pointer}.button:hover{background:var(--orange)}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #f47a2400}50%{box-shadow:0 0 0 12px #f47a2422}}@keyframes sweep{0%{background-position:220% 0}100%{background-position:-220% 0}}@media(max-width:700px){body{padding:10px}.shell{padding:8px;border-radius:20px}.controls{font-size:11px}.hotspot{width:32px;height:32px;font-size:16px;border-width:2px}.hotspot small{top:36px;font-size:9px}}
+</style>
 </head>
 <body>
-  <main class="shell"><section class="hero">
-    <div class="copy"><div class="eyebrow">تطبيق الأنشطة الرياضية والترفيهية</div><h1>مغامرتك تبدأ بخطوة</h1><p>استكشف تجارب جديدة، كوّن مجموعتك، واحجز لحظتك القادمة بين الطبيعة والحركة.</p><button id="cta">اكتشف التجربة</button><div class="status" id="status">الحالة: جاهز لاستكشاف المغامرة</div></div>
-    <div class="orbit"></div><div class="compass"><div class="needle"></div></div>
-  </section></main>
-  <script>document.querySelector('#cta').onclick=()=>document.querySelector('#status').textContent='الحالة: بدأت مغامرتك — اختر نشاطك الآن';</script>
+<main class="shell"><div class="hero" id="hero">
+<img src="../assets/readme-banner-gun.png" alt="بانر اكتشف مغامرتك الترفيهية وشاركها مع شخصية الرماية تحمل مسدساً رياضياً">
+<div class="line"></div>
+<button class="hotspot" style="left:21.6%;top:23.2%" data-name="تسلق الجبال">🧗<small>تسلق الجبال</small></button>
+<button class="hotspot" style="left:33.6%;top:13%" data-name="التخييم تحت النجوم">⛺<small>التخييم تحت النجوم</small></button>
+<button class="hotspot" style="left:51.4%;top:84.2%" data-name="رحلة السفاري الصحراوية">🐪<small>السفاري الصحراوية</small></button>
+<button class="hotspot" style="left:14.3%;top:76.2%" data-name="الغوص في الأعماق">🤿<small>الغوص في الأعماق</small></button>
+</div><div class="controls"><div class="status" id="status">حرّك المؤشر فوق رموز المغامرات لاكتشافها</div><button class="button" id="cta">ابدأ المغامرة</button></div></main>
+<script>const status=document.querySelector('#status');document.querySelectorAll('.hotspot').forEach(x=>x.addEventListener('click',()=>status.textContent='تم اختيار: '+x.dataset.name+' — المغامرة بانتظارك!'));document.querySelector('#cta').addEventListener('click',()=>status.textContent='بدأت المغامرة — اختر نشاطك المفضل من البانر');</script>
 </body></html>

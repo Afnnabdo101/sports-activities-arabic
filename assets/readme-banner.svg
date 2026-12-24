@@ -1,89 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 560" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2172 724" role="img" aria-labelledby="title desc">
   <title id="title">اكتشف مغامرتك الترفيهية وشاركها</title>
-  <desc id="desc">بانر عربي لمغامرات تسلق الجبال والتخييم والسفاري والغوص، بألوان شاشة الترحيب الأولى.</desc>
-  <defs>
-    <linearGradient id="creamSky" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#FFF8E9"/>
-      <stop offset=".58" stop-color="#F7EEDB"/>
-      <stop offset="1" stop-color="#DCEBE0"/>
-    </linearGradient>
-    <linearGradient id="mountainBack" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#D2E5D9"/><stop offset="1" stop-color="#B7D5C6"/>
-    </linearGradient>
-    <linearGradient id="mountainFront" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#9FC8B7"/><stop offset="1" stop-color="#155E50"/>
-    </linearGradient>
-    <linearGradient id="greenButton" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#07564F"/><stop offset="1" stop-color="#0B7568"/>
-    </linearGradient>
-    <linearGradient id="orangeLine" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#F47A24"/><stop offset="1" stop-color="#F6AA3B"/>
-    </linearGradient>
-    <radialGradient id="sunGlow"><stop stop-color="#F7B955" stop-opacity=".58"/><stop offset="1" stop-color="#F7B955" stop-opacity="0"/></radialGradient>
-    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <pattern id="contours" width="100" height="80" patternUnits="userSpaceOnUse"><path d="M-20 55c40-25 80-25 140 0M-20 75c40-25 80-25 140 0" fill="none" stroke="#07564F" stroke-opacity=".08" stroke-width="2"/></pattern>
-  </defs>
-
-  <rect width="1440" height="560" rx="34" fill="url(#creamSky)"/>
-  <circle cx="1110" cy="80" r="170" fill="url(#sunGlow)"/>
-  <circle cx="1110" cy="80" r="46" fill="#F6B948" opacity=".72"><animate attributeName="r" values="42;48;42" dur="4s" repeatCount="indefinite"/></circle>
-  <rect width="1440" height="560" rx="34" fill="url(#contours)"/>
-
-  <g opacity=".48" fill="none" stroke="#07564F" stroke-width="2">
-    <path d="M55 108c90-45 140-40 210 5s130 38 195 5"/>
-    <path d="M50 132c95-45 145-40 215 5s130 38 195 5" stroke-dasharray="5 10"/>
+  <desc id="desc">بانر متحرك وتفاعلي للمغامرات الأربع مع شخصية الرماية تحمل مسدساً رياضياً.</desc>
+  <style>
+    .pulse { animation: pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .float { animation: float 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .glow { animation: glow 2.4s ease-in-out infinite; }
+    .dash { animation: dash 9s linear infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:.72} 50%{transform:scale(1.16);opacity:1} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes glow { 0%,100%{opacity:.2} 50%{opacity:.75} }
+    @keyframes dash { to{stroke-dashoffset:-120} }
+  </style>
+  <image href="readme-banner-gun.png" x="0" y="0" width="2172" height="724" preserveAspectRatio="xMidYMid slice"/>
+  <!-- طبقة الحركة والتفاعل فوق الصورة -->
+  <g class="dash" fill="none" stroke="#FFF8E9" stroke-opacity=".58" stroke-width="4" stroke-dasharray="18 20">
+    <path d="M80 620 C390 470 520 550 720 430 S1080 335 1290 440 S1700 590 2090 420"/>
   </g>
-
-  <!-- الطبيعة والجبال المستوحاة من أسفل شاشة الترحيب -->
-  <path d="M0 388L145 190l100 126 150-174 168 202 126-119 164 163v172H0Z" fill="url(#mountainBack)"/>
-  <path d="M0 452l150-146 90 116 150-180 170 174 130-112 160 148v108H0Z" fill="url(#mountainFront)"/>
-  <path d="M0 456c170-28 278-12 405 24 150 42 280 20 420-12 120-28 220-20 345 16v76H0Z" fill="#07564F"/>
-  <path d="M0 456c170-28 278-12 405 24 150 42 280 20 420-12 120-28 220-20 345 16" fill="none" stroke="#B7DFD8" stroke-width="7" opacity=".78"/>
-
-  <!-- خيمة التخييم -->
-  <g transform="translate(111 368)" filter="url(#softShadow)">
-    <path d="M0 88L48 0l48 88Z" fill="#F47A24"/>
-    <path d="M48 0l48 88H48Z" fill="#FFF0CF"/>
-    <path d="M43 88V52h18v36Z" fill="#07564F"/>
-    <path d="M18 88h60" stroke="#07564F" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="16" cy="-10" r="3" fill="#F47A24"><animate attributeName="opacity" values=".2;1;.2" dur="1.8s" repeatCount="indefinite"/></circle>
-    <circle cx="86" cy="-26" r="4" fill="#F47A24"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle>
+  <g class="glow" fill="none" stroke="#F47A24" stroke-width="7" stroke-linecap="round">
+    <path d="M113 102 C210 42 270 35 350 40"/>
+    <path d="M1850 615 C1950 590 2010 530 2080 510"/>
   </g>
-
-  <!-- بوصلة ومسار مضيء -->
-  <g transform="translate(360 290)">
-    <circle r="126" fill="#FFF8E9" fill-opacity=".78" stroke="#07564F" stroke-opacity=".22" stroke-width="2"/>
-    <circle r="95" fill="none" stroke="#07564F" stroke-opacity=".22" stroke-width="2" stroke-dasharray="4 12"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="26s" repeatCount="indefinite"/></circle>
-    <path d="M0-70L25 0 0 70-25 0Z" fill="#F47A24"/>
-    <path d="M0-70L-25 0 0 70 25 0Z" fill="#07564F" opacity=".88"/>
-    <circle r="9" fill="#FFF8E9" stroke="#07564F" stroke-width="3"/>
-    <text y="-99" text-anchor="middle" fill="#07564F" font-family="Arial,sans-serif" font-size="15" font-weight="bold">اكتشف</text>
-    <text y="116" text-anchor="middle" fill="#07564F" font-family="Arial,sans-serif" font-size="14" font-weight="bold">شارك</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="31" font-weight="700">
+    <a href="../README.md#الأنشطة-المتاحة"><g class="pulse"><circle cx="470" cy="168" r="34" fill="#07564F" fill-opacity=".92"/><circle cx="470" cy="168" r="44" fill="none" stroke="#FFF8E9" stroke-opacity=".8" stroke-width="3"/><text x="470" y="179">🧗</text></g></a>
+    <a href="../README.md#الأنشطة-المتاحة"><g class="pulse" style="animation-delay:-.7s"><circle cx="730" cy="94" r="34" fill="#07564F" fill-opacity=".92"/><circle cx="730" cy="94" r="44" fill="none" stroke="#FFF8E9" stroke-opacity=".8" stroke-width="3"/><text x="730" y="105">⛺</text></g></a>
+    <a href="../README.md#الأنشطة-المتاحة"><g class="pulse" style="animation-delay:-1.3s"><circle cx="1118" cy="610" r="34" fill="#07564F" fill-opacity=".92"/><circle cx="1118" cy="610" r="44" fill="none" stroke="#FFF8E9" stroke-opacity=".8" stroke-width="3"/><text x="1118" y="621">🐪</text></g></a>
+    <a href="../README.md#الأنشطة-المتاحة"><g class="pulse" style="animation-delay:-1.9s"><circle cx="310" cy="552" r="34" fill="#07564F" fill-opacity=".92"/><circle cx="310" cy="552" r="44" fill="none" stroke="#FFF8E9" stroke-opacity=".8" stroke-width="3"/><text x="310" y="563">🤿</text></g></a>
   </g>
-
-  <!-- عنوان البانر -->
-  <g font-family="Arial, Tahoma, sans-serif" text-anchor="end">
-    <text x="1350" y="112" fill="#F47A24" font-size="22" font-weight="700" letter-spacing="1">ADVENTURE • COMMUNITY • DISCOVERY</text>
-    <text x="1350" y="205" fill="#07564F" font-size="58" font-weight="900">اكتشف مغامرتك</text>
-    <text x="1350" y="276" fill="#07564F" font-size="58" font-weight="900">الترفيهية وشاركها</text>
-    <path d="M930 310H1350" stroke="url(#orangeLine)" stroke-width="6" stroke-linecap="round"/>
-    <text x="1350" y="365" fill="#35655B" font-size="24">تسلق الجبال، التخييم، السفاري، والغوص</text>
-    <text x="1350" y="405" fill="#35655B" font-size="24">تجارب حقيقية تجمعك بمن يشاركك الشغف.</text>
-    <rect x="1110" y="447" width="240" height="58" rx="29" fill="url(#greenButton)" filter="url(#softShadow)"/>
-    <text x="1230" y="484" fill="#FFF8E9" font-size="19" font-weight="800" text-anchor="middle">ابدأ مغامرتك الآن</text>
-  </g>
-
-  <!-- رموز المغامرات الأربع -->
-  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="32">
-    <g transform="translate(640 104)"><circle r="28" fill="#FFF8E9" stroke="#07564F" stroke-opacity=".2"/><text y="11">🧗</text></g>
-    <g transform="translate(735 104)"><circle r="28" fill="#FFF8E9" stroke="#07564F" stroke-opacity=".2"/><text y="11">⛺</text></g>
-    <g transform="translate(830 104)"><circle r="28" fill="#FFF8E9" stroke="#07564F" stroke-opacity=".2"/><text y="11">🐪</text></g>
-    <g transform="translate(925 104)"><circle r="28" fill="#FFF8E9" stroke="#07564F" stroke-opacity=".2"/><text y="11">🤿</text></g>
-  </g>
-
-  <g fill="#07564F" opacity=".65">
-    <circle cx="620" cy="470" r="4"><animate attributeName="cy" values="470;455;470" dur="2.2s" repeatCount="indefinite"/></circle>
-    <circle cx="690" cy="430" r="3"><animate attributeName="cy" values="430;418;430" dur="1.7s" repeatCount="indefinite"/></circle>
-    <circle cx="790" cy="470" r="4"><animate attributeName="cy" values="470;450;470" dur="2.6s" repeatCount="indefinite"/></circle>
+  <g class="float" fill="#FFF8E9" opacity=".9" font-family="Arial, Tahoma, sans-serif" font-size="17" font-weight="700">
+    <rect x="64" y="28" width="165" height="38" rx="19" fill="#07564F" fill-opacity=".82"/>
+    <text x="146" y="53" text-anchor="middle">ابدأ المغامرة ←</text>
   </g>
 </svg>
