@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'welcome_screen.dart';
+
 void main() {
   runApp(const SportsActivitiesApp());
 }
@@ -467,7 +469,7 @@ class SportsActivitiesApp extends StatelessWidget {
         useMaterial3: true,
         fontFamily: 'Cairo', // يُنصح بإضافة خط Cairo في pubspec.yaml
       ),
-      home: const ComprehensiveAppShell(),
+      home: WelcomeScreen(),
     );
   }
 }
