@@ -3,7 +3,7 @@
 # اكتشف مغامرتك الترفيهية وشاركها🌍
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="اكتشف مغامرتك الترفيهية وشاركها — بانر متحرك للمغامرات" width="100%" />
+  <img src="assets/readme-banner-gun.png" alt="اكتشف مغامرتك الترفيهية وشاركها — بانر المغامرات" width="100%" />
 </p>
 
 <p align="center">
@@ -78,7 +78,7 @@ sports-activities-arabic/
 │   └── main.dart
 ├── assets/
 │   ├── activity_motion.svg
-│   ├── readme-banner.svg
+│   ├── readme-banner-gun.png
 │   ├── dividers/
 │   ├── mockups/
 │   └── visualizations/
