@@ -49,6 +49,9 @@
 | 🏹 | **Archery – الرماية** | تحديات التركيز والدقة في بيئة تدريب آمنة. |
 | 🏊 | **Swimming – السباحة** | السباحة والأنشطة المائية والاستمتاع بالماء. |
 
+
+<p align="center"><img src="assets/divider-trail.svg" width="100%" alt="فاصل زخرفي لمسارات الجبال" /></p>
+
 ## كيف تعمل التجربة
 
 ```text
@@ -79,6 +82,9 @@
 - حجز تجريبي من خلال واجهة واضحة وسهلة.
 - حركات Flutter باستخدام `AnimationController` و`AnimatedSwitcher` و`AnimatedScale`.
 - أيقونات وإيموجيات واضحة تميّز كل نشاط.
+
+
+<p align="center"><img src="assets/divider-trail.svg" width="100%" alt="فاصل زخرفي لمسارات الجبال" /></p>
 
 ## الهوية البصرية
 
