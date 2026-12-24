@@ -62,21 +62,11 @@
 
 </details>
 
-<p align="center">
-  <img src="assets/activity-journey.svg" alt="لوحة متحركة تعرض الأنشطة الستة" width="100%" />
-</p>
-
-> تتحرك البطاقات والمسارات في اللوحة تلقائيًا عند عرض ملف SVG، بينما تبقى الصورة الرئيسية PNG ثابتة وسريعة التحميل داخل README.
-
 ## كيف تعمل التجربة
 
 ```text
 اكتشف نشاطك  →  اقرأ التفاصيل  →  تعرّف على المجموعة  →  انضم  →  احجز  →  شارك المغامرة
 ```
-
-<div align="center">
-  <img src="assets/dividers/activities-divider.svg" alt="فاصل متحرك بين مراحل المغامرة" width="100%" />
-</div>
 
 ### 1. اكتشف
 
@@ -130,7 +120,6 @@ sports-activities-arabic/
 │   └── welcome_screen.dart
 ├── assets/
 │   ├── adventure_illustration.png
-│   ├── activity-journey.svg
 │   ├── activity_motion.svg
 │   ├── readme-banner-gun.png
 │   ├── dividers/
